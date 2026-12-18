@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="VB Mặt Bằng">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0054A6">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="180x180" href="icon-180.png">
+<title>Chấm Điểm Mặt Bằng Thuê Mới (GĐ0 – v6) | Vietbank</title>
+<style>
+  :root {
+    --navy: #0054A6;       /* Vietbank Brand Blue */
+    --navy-2: #003B7A;     /* Vietbank Deep Blue */
+    --blue: #0E6AC7;       /* Vietbank Interactive Blue */
+    --blue-soft: #EBF4FC;  /* Vietbank Light Sky Tint */
+    --vb-red: #D71920;     /* Vietbank Brand Red */
+    --vb-gold: #FDB913;    /* Vietbank Brand Gold */
+    --bg: #F4F7FB;
+    --card: #FFFFFF;
+    --border: #DCE6F2;
+    --text: #1B2B44;
+    --muted: #5B6D84;
+    --green: #0E7C47;
+    --green-bg: #E6F7EE;
+    --amber: #B45309;
+    --amber-bg: #FEF5DC;
+    --red: #D71920;
+    --red-bg: #FDECEC;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45;
+  }
+  button, input, select { font-family: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  .hidden { display: none !important; }
+  .mobile-only-inline { display: none; }
+
+  /* ===== HEADER (Vietbank Official Brand Style: Clean White Topbar + Tricolor Stripe + Blue Strip) ===== */
+  header {
+    background: #FFFFFF; color: var(--text);
+    position: sticky; top: 0; z-index: 40;
+    padding-top: env(safe-area-inset-top, 0px);
+    box-shadow: 0 2px 12px rgba(0, 84, 166, .10);
+  }
+  .vb-stripe {
+    height: 3.5px;
+    background: linear-gradient(90deg, #0054A6 0%, #0054A6 62%, #D71920 62%, #D71920 86%, #FDB913 86%, #FDB913 100%);
+  }
+  .hdr-bar {
+    height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .vb-logo-wrap { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .vb-hex { width: 34px; height: 34px; flex-shrink: 0; display: block; }
+  .vb-wordmark {
+    font-size: 16px; font-weight: 900; letter-spacing: -0.3px; line-height: 1;
+    display: inline-flex; align-items: baseline;
+  }
+  .vb-viet { color: #0054A6; }
+  .vb-bank { color: #D71920; }
+  .brand-sep { width: 1px; height: 28px; background: var(--border); flex-shrink: 0; }
+  .brand-txt { min-width: 0; }
+  .brand h1 { margin: 0; font-size: 14px; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .btn {
+    border: 1px solid var(--border); background: #FFFFFF;
+    color: var(--navy); padding: 7px 12px; border-radius: 8px;
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 36px; transition: background .15s, border-color .15s, color .15s;
+  }
+  .btn:hover { background: var(--blue-soft); border-color: #B6D2EE; }
+  .btn-primary { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--navy-2); border-color: var(--navy-2); color: #FFFFFF; }
+  .btn-light { background: #FFFFFF; color: var(--navy); border: 1px solid var(--border); }
+  .btn-light:hover { background: var(--blue-soft); border-color: #B6D2EE; }
+  .btn-danger { background: #FFFFFF; color: var(--vb-red); border: 1px solid #F5C2C4; }
+  .btn-danger:hover { background: var(--red-bg); }
+
+  /* Desktop dropdown menu for Export/Import */
+  .dropdown { position: relative; }
+  .dd-menu {
+    position: absolute; right: 0; top: calc(100% + 6px);
+    background: #fff; color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(15,23,42,.18);
+    min-width: 210px; padding: 6px; z-index: 60;
+  }
+  .dd-item {
+    width: 100%; background: none; border: none; color: var(--text);
+    padding: 9px 10px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    text-align: left; display: flex; align-items: center; gap: 8px;
+  }
+  .dd-item:hover { background: #f1f5f9; }
+  .dd-sep { height: 1px; background: #e2e8f0; margin: 4px 0; }
+
+  /* Desktop Config Strip (Vietbank Blue Utility Bar, collapsible on mobile) */
+  .cfg-strip {
+    background: linear-gradient(90deg, #0054A6 0%, #00428A 100%);
+    border-top: 1px solid rgba(0, 59, 122, .25);
+    padding: 8px 0; font-size: 12px; color: #FFFFFF;
+  }
+  .cfg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .cfg-item { display: flex; align-items: center; gap: 6px; color: #EBF4FC; font-weight: 500; }
+  .cfg-item input[type="text"], .cfg-item select {
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.32);
+    color: #FFFFFF; border-radius: 6px; padding: 5px 8px; font-size: 12px;
+  }
+  .cfg-item input[type="text"]:focus, .cfg-item select:focus {
+    outline: none; background: rgba(255,255,255,.24); border-color: #FDB913;
+  }
+  .cfg-item select option { color: #1B2B44; background: #FFFFFF; }
+  .cfg-right { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 11px; color: #FFE082; font-weight: 600; }
+  .link-btn { background: none; border: none; color: #bfdbfe; font-size: 11px; text-decoration: underline; padding: 2px; }
+  .link-btn:hover { color: #fff; }
+
+  /* ===== NAVIGATION: Top tabs on Desktop, Bottom Bar on Mobile ===== */
+  nav.top-tabs { background: #fff; border-bottom: 1px solid var(--border); }
+  .tab-list { display: flex; gap: 6px; }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2.5px solid transparent;
+    padding: 11px 14px; font-size: 13px; font-weight: 600; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--vb-red); font-weight: 700; }
+
+  nav.bottom-nav {
+    display: none;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    background: #fff; border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 10px rgba(15,23,42,.08);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .bnav-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .bnav-btn {
+    background: none; border: none; padding: 8px 4px 7px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10px; font-weight: 600; color: var(--muted);
+  }
+  .bnav-btn { position: relative; }
+  .bnav-btn.active { color: var(--navy); font-weight: 700; }
+  .bnav-btn.active::before {
+    content: ""; position: absolute; top: 0; left: 24%; right: 24%; height: 2.5px;
+    background: var(--vb-red); border-radius: 0 0 3px 3px;
+  }
+  .bnav-btn svg { width: 20px; height: 20px; }
+
+  /* ===== MAIN LAYOUT ===== */
+  main { padding: 16px 0 36px; }
+  .space-y > * + * { margin-top: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-main { display: grid; grid-template-columns: 8fr 5fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(15,23,42,.04); overflow: hidden; }
+  .card-pad { padding: 14px 16px; }
+  .card-hdr { padding: 12px 16px; border-bottom: 1px solid #edf2f7; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-hdr h2, .card-hdr h3 { margin: 0; font-size: 14px; font-weight: 700; color: var(--navy); }
+  .sub { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+
+  /* KPI */
+  .kpi { padding: 12px 14px; }
+  .kpi-lbl { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .kpi-val { font-size: 22px; font-weight: 800; margin-top: 3px; color: var(--navy); }
+  .kpi-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { background: #F0F5FB; color: var(--navy-2); font-weight: 700; text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 9px 10px; border-bottom: 1px solid #EEF3F9; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F7FAFE; }
+  .tc { text-align: center; }
+  .tr { text-align: right; }
+
+  /* Badges */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid transparent; line-height: 1.25; }
+  .b-green { background: var(--green-bg); color: var(--green); border-color: #bbf7d0; }
+  .b-amber { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+  .b-red { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+  .b-gray { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .rank-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .rank-1 { background: var(--green); color: #fff; }
+  .rank-n { background: var(--blue-soft); color: var(--navy); }
+
+  .matrix-cell { display: inline-block; min-width: 30px; padding: 3px 6px; border-radius: 5px; font-weight: 700; font-size: 11px; }
+  .mc-2 { background: var(--green-bg); color: var(--green); }
+  .mc-1 { background: var(--amber-bg); color: var(--amber); }
+  .mc-0 { background: var(--red-bg); color: var(--red); }
+  .mc-na { background: #e2e8f0; color: #475569; }
+  .mc-cxm { background: #f1f5f9; color: #94a3b8; font-weight: 500; }
+
+  /* Mobile summary cards (shown on < 768px instead of cramped table) */
+  .mobile-cards { display: none; }
+  .m-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .m-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+
+  /* Sticky Live Score Bar in Scoring Tab */
+  .live-bar {
+    position: sticky; top: calc(62px + env(safe-area-inset-top, 0px)); z-index: 30;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; box-shadow: 0 4px 14px rgba(15,23,42,.08);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .prog-track { width: 120px; height: 7px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #0054A6, #0E6AC7); border-radius: 99px; transition: width .2s; }
+
+  /* Inputs & Segmented Score Buttons (44px touch-friendly) */
+  .site-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .site-tab {
+    padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; font-weight: 600; color: var(--text);
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
+  }
+  .site-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .inp {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 8px 10px; font-size: 13px; background: #fff; color: var(--text);
+    min-height: 38px;
+  }
+  .inp:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 2px rgba(0, 84, 166, .16); }
+  .lbl { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+  .crit-row { padding: 14px 16px; border-bottom: 1px solid #edf2f7; }
+  .crit-row:last-child { border-bottom: none; }
+  .crit-row.warn-conflict { background: #fff5f5; border-left: 4px solid var(--red); }
+  .crit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .crit-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1; min-width: 200px; }
+  .code-tag { background: var(--navy); color: #fff; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+  .w-tag { background: var(--blue-soft); color: var(--navy); padding: 2px 6px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+
+  .seg-group {
+    display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 9px; gap: 3px;
+  }
+  .sbtn {
+    min-width: 44px; min-height: 38px; padding: 6px 10px;
+    border-radius: 7px; border: none; background: transparent;
+    color: #475569; font-size: 13px; font-weight: 700; transition: all .15s;
+  }
+  .sbtn:hover { background: rgba(255,255,255,.7); }
+  .sbtn.a2 { background: var(--green); color: #fff; box-shadow: 0 1px 3px rgba(21,128,61,.3); }
+  .sbtn.a1 { background: #d97706; color: #fff; box-shadow: 0 1px 3px rgba(217,119,6,.3); }
+  .sbtn.a0 { background: var(--red); color: #fff; box-shadow: 0 1px 3px rgba(220,38,38,.3); }
+  .sbtn.ana { background: #475569; color: #fff; }
+  .sbtn.acxm { background: #fff; color: #334155; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+
+  .rubric-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 9px; font-size: 11.5px; }
+  .rm-box { padding: 7px 9px; border-radius: 7px; border: 1px solid; }
+  .rm-2 { background: #f0fdf4; border-color: #dcfce7; color: #14532d; }
+  .rm-1 { background: #fffbeb; border-color: #fef3c7; color: #78350f; }
+  .rm-0 { background: #fef2f2; border-color: #fee2e2; color: #7f1d1d; }
+  .rubric-toggle { display: none; background: none; border: none; color: var(--blue); font-size: 11.5px; font-weight: 600; padding: 4px 0 0; }
+
+  .helper-bar {
+    margin-top: 9px; padding: 9px 11px; border-radius: 9px;
+    background: #f8fafc; border: 1px dashed #cbd5e1;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 12px;
+  }
+  .conflict-msg { margin-top: 7px; font-size: 11.5px; font-weight: 700; color: var(--red); }
+
+  /* Field Photos Grid */
+  .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .photo-slot {
+    border: 1px dashed #cbd5e1; border-radius: 10px; padding: 8px;
+    background: #fafcff; display: flex; flex-direction: column; gap: 6px;
+  }
+  .photo-thumb {
+    width: 100%; aspect-ratio: 4/3; border-radius: 7px; background: #e2e8f0;
+    object-fit: cover; display: block;
+  }
+  .photo-empty {
+    width: 100%; aspect-ratio: 4/3; border-radius: 7px; background: #f1f5f9;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #94a3b8; font-size: 11px; text-align: center; padding: 6px;
+  }
+
+  /* Toast & Modal */
+  #toast-box { position: fixed; bottom: 72px; right: 16px; z-index: 70; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  .toast { padding: 10px 14px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #fff; background: var(--navy); box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+  .toast.err { background: var(--red); }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 65; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal-card { background: #fff; border-radius: 14px; max-width: 400px; width: 100%; padding: 18px; box-shadow: 0 16px 36px rgba(0,0,0,.22); }
+  .sync-field { display: block; margin-bottom: 10px; font-size: 12px; font-weight: 600; color: var(--navy); }
+  .sync-field .inp { width: 100%; margin-top: 4px; box-sizing: border-box; }
+  .sync-info { font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.5; }
+  .sync-info a { color: var(--blue); font-weight: 600; }
+  .sync-msg { font-size: 12px; font-weight: 600; margin: 0 0 12px; min-height: 16px; }
+  .sync-msg.err { color: var(--red); }
+  .sync-msg.ok { color: var(--green); }
+  .btn-sync { background: var(--vb-gold); border-color: var(--vb-gold); color: #1B2B44; font-weight: 700; }
+  .btn-sync:hover { background: #F2A900; border-color: #F2A900; color: #1B2B44; }
+
+  /* Print signature block */
+  .print-only { display: none; }
+
+  /* ===== RESPONSIVE BREAKPOINTS ===== */
+  @media (max-width: 960px) {
+    .grid-main { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .wrap { padding: 0 12px; }
+    .desktop-only { display: none !important; }
+    .mobile-only-inline { display: inline; }
+    nav.top-tabs { display: none; }
+    nav.bottom-nav { display: block; }
+    main { padding: 12px 0 84px; }
+    .cfg-strip { display: none; }
+    .cfg-strip.open { display: block; }
+    .desktop-table-wrap { display: none; }
+    .mobile-cards { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .rubric-mini { grid-template-columns: 1fr; }
+    .rubric-mini.collapsed { display: none; }
+    .rubric-toggle { display: inline-block; }
+    .seg-group { width: 100%; justify-content: space-between; }
+    .sbtn { flex: 1; min-height: 44px; font-size: 14px; }
+    /* Prevent iOS Safari auto-zoom on input focus */
+    .inp, .cfg-item input[type="text"], .cfg-item select { font-size: 16px; min-height: 42px; }
+    .vb-wordmark, .brand-sep { display: none; }
+    .live-bar { top: calc(61.5px + env(safe-area-inset-top, 0px)); padding: 8px 12px; }
+    .grid-5 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+
+  /* ===== PRINT A4 ===== */
+  @media print {
+    header .hdr-actions, .cfg-strip, nav.top-tabs, nav.bottom-nav, .no-print, #toast-box, #confirm-modal, #img-modal, #sync-modal { display: none !important; }
+    header { position: static; box-shadow: none; background: #FFFFFF !important; border-bottom: 2px solid #0054A6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .vb-stripe { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; font-size: 11px; }
+    main { padding: 10px 0; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    .desktop-table-wrap { display: block !important; }
+    .mobile-cards { display: none !important; }
+    #tab-tonghop { display: block !important; }
+    #tab-chamdiem, #tab-gia, #tab-huongdan { display: none !important; }
+    .grid-main { grid-template-columns: 1fr; }
+    .badge, .matrix-cell, .rank-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-only { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="vb-stripe"></div>
+  <div class="wrap hdr-bar">
+    <div class="brand">
+      <div class="vb-logo-wrap" title="Ngân hàng TMCP Việt Nam Thương Tín – Vietbank">
+        <svg class="vb-hex" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="vbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD426"/>
+              <stop offset="100%" stop-color="#F2A700"/>
+            </linearGradient>
+          </defs>
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="url(#vbGold)" stroke="#E59B00" stroke-width="1"/>
+          <text x="20" y="25.5" text-anchor="middle" font-family="system-ui,-apple-system,Arial,sans-serif" font-weight="900" font-size="16" letter-spacing="-0.8" fill="#D71920">VB</text>
+        </svg>
+        <span class="vb-wordmark"><span class="vb-viet">VIET</span><span class="vb-bank">BANK</span></span>
+      </div>
+      <div class="brand-sep"></div>
+      <div class="brand-txt">
+        <h1>Chấm Điểm MB <span class="desktop-only">(GĐ0 – v6)</span></h1>
+        <p id="hdr-sub"><span class="desktop-only">Đạt ≥75 (A) · Có ĐK 65–&lt;75 (B) · Không đạt &lt;65 (C)</span><span class="mobile-only-inline">GĐ0 · chuẩn v6</span></p>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button id="btn-cfg-toggle" class="btn" title="Cấu hình đơn vị & chuẩn" aria-label="Cấu hình">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="desktop-only">Chuẩn</span>
+      </button>
+      <div class="dropdown">
+        <button id="btn-io-menu" class="btn">
+          <span>Xuất<span class="desktop-only"> / Nhập</span></span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="io-dropdown" class="dd-menu hidden">
+          <button id="btn-copy-tbl" class="dd-item">📋 Copy bảng (dán Word/Email)</button>
+          <button id="btn-print" class="dd-item">🖨️ In / Xuất PDF (A4)</button>
+          <button id="btn-export-csv" class="dd-item">📊 Xuất file CSV</button>
+          <button id="btn-export-excel-json" class="dd-item">📗 Xuất JSON cho Excel Skill</button>
+          <div class="dd-sep"></div>
+          <button id="btn-sync-menu" class="dd-item">☁ Gửi về Drive</button>
+          <button id="btn-export-json" class="dd-item">💾 Lưu bản sao dự phòng (.json)</button>
+          <label class="dd-item" style="cursor:pointer;">
+            📂 Nạp bản sao (.json)
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden">
+          </label>
+          <div class="dd-sep"></div>
+          <button id="btn-reset-hd" class="dd-item">🔄 Nạp mẫu Hải Dương (4 MB)</button>
+          <button id="btn-blank" class="dd-item" style="color:var(--red);">🗑️ Tạo bảng trắng mới</button>
+          <div class="dd-sep"></div>
+          <div id="storage-meter" style="padding:5px 10px;font-size:11px;color:var(--muted);">Bộ nhớ đã dùng: — / 4,5 MB</div>
+        </div>
+      </div>
+      <button id="btn-sync" class="btn btn-sync" title="Gửi bộ khảo sát về Google Drive">☁ <span class="desktop-only">Gửi về Drive</span><span class="mobile-only-inline">Gửi</span></button>
+      <button id="btn-add-site" class="btn btn-primary">+ <span class="desktop-only">Thêm </span>MB</button>
+    </div>
+  </div>
+
+  <!-- Config Strip (always visible on desktop, toggled on mobile) -->
+  <div id="cfg-strip" class="cfg-strip">
+    <div class="wrap cfg-row">
+      <div class="cfg-item">
+        <span>Đơn vị:</span>
+        <input id="cfg-donvi" type="text" style="width:220px;max-width:65vw;">
+      </div>
+      <div class="cfg-item">
+        <span>Người khảo sát:</span>
+        <input id="cfg-nguoiks" type="text" placeholder="Họ tên" style="width:170px;max-width:55vw;">
+      </div>
+      <div class="cfg-item">
+        <span>Chuẩn:</span>
+        <select id="cfg-loai">
+          <option value="PGD">PGD – MH2 (320 m², ≥6 m)</option>
+          <option value="CN">CN – MH1 (480/320 m², ≥8 m)</option>
+          <option value="PGD3">PGD3 – MH3 (240 m², ≥5 m)</option>
+        </select>
+      </div>
+      <label class="cfg-item" style="cursor:pointer;">
+        <input id="cfg-loi" type="checkbox"> 5 TP lõi (≥ 1,5 km)
+      </label>
+      <label class="cfg-item" style="cursor:pointer;">
+        <input id="cfg-cottkd" type="checkbox"> Địa bàn đã có TTKD VB
+      </label>
+      <div class="cfg-right">
+        <span id="save-status">Offline · Tự động lưu</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Desktop Top Tabs -->
+<nav class="top-tabs">
+  <div class="wrap tab-list">
+    <button data-tab="tonghop" class="tab-btn active">Tổng hợp &amp; Xếp hạng</button>
+    <button data-tab="chamdiem" class="tab-btn">Chấm điểm chi tiết (B1.1–B5.3)</button>
+    <button data-tab="gia" class="tab-btn">Khảo sát giá</button>
+    <button data-tab="huongdan" class="tab-btn">Thang điểm &amp; Hướng dẫn</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- Print Header -->
+  <div class="print-only" style="margin-bottom:12px;border-bottom:1px solid #cbd5e1;padding-bottom:6px;">
+    <div style="font-weight:800;color:var(--navy);font-size:13px;" id="print-donvi"></div>
+    <div style="font-size:11px;color:#475569;" id="print-meta"></div>
+  </div>
+
+  <!-- TAB 1: TỔNG HỢP -->
+  <section id="tab-tonghop" class="space-y">
+    <div id="kpi-strip" class="grid-4"></div>
+
+    <div class="grid-main">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <h2>Bảng tổng hợp kết quả GĐ0</h2>
+            <p class="sub">Hạng A/B/C theo file Excel. Chạm vào mặt bằng để chỉnh điểm.</p>
+          </div>
+          <button id="btn-toggle-sort" class="btn btn-light no-print" style="font-size:11px;padding:4px 9px;min-height:30px;">Sắp xếp: Theo ưu tiên</button>
+        </div>
+        <!-- Desktop table -->
+        <div class="tbl-wrap desktop-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="tc" style="width:42px;">ƯT</th>
+                <th>Mặt bằng</th>
+                <th class="tc">K / DC / ⚑</th>
+                <th class="tc">CXM (HS/Khác)</th>
+                <th class="tc">Điểm /100</th>
+                <th>Hạng &amp; Kết luận GĐ0</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-tonghop"></tbody>
+          </table>
+        </div>
+        <!-- Mobile cards -->
+        <div id="mobile-tonghop" class="mobile-cards"></div>
+      </div>
+
+      <div class="card card-pad">
+        <div style="margin-bottom:8px;">
+          <h2 style="margin:0;font-size:14px;color:var(--navy);">Biểu đồ điểm quy đổi /100</h2>
+          <p class="sub">Ngưỡng: <strong style="color:var(--red);">65đ (Không đạt)</strong> · <strong style="color:var(--green);">75đ (Đạt)</strong></p>
+        </div>
+        <div id="svg-chart" style="width:100%;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2>Ma trận điểm 10 tiêu chí (B1.1–B5.3)</h2>
+          <p class="sub">⚑ = Điểm liệt (0đ → Hạng C). B5.1: xác nhận đủ ĐK + xem bản chụp hồ sơ PL = 2đ. B5.2: miễn PCCC = 2đ.</p>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tc">
+          <thead id="thead-matrix"></thead>
+          <tbody id="tbody-matrix"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Print Signature -->
+    <div class="print-only" style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:12px;">
+      <div><strong>NGƯỜI KHẢO SÁT</strong><br><br><br><em>(Ký, ghi rõ họ tên)</em></div>
+      <div><strong>PHÒNG QL&amp;PTML</strong><br><br><br><em>(Ký, ghi rõ họ tên)</em></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CHẤM ĐIỂM CHI TIẾT -->
+  <section id="tab-chamdiem" class="hidden space-y">
+    <!-- Site Selector -->
+    <div class="card card-pad" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div id="site-selector" class="site-tabs" style="flex:1;min-width:200px;"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--navy);font-weight:600;cursor:pointer;">
+          <input id="chk-only-cxm" type="checkbox"> Chỉ xem mục CXM / V2
+        </label>
+        <button id="btn-delete-site" class="btn btn-danger" style="min-height:32px;padding:4px 10px;">Xóa MB</button>
+      </div>
+    </div>
+
+    <!-- Sticky Live Score Bar -->
+    <div id="live-bar" class="live-bar"></div>
+
+    <!-- Site Form & Criteria -->
+    <div id="site-editor" class="space-y"></div>
+  </section>
+
+  <!-- TAB 3: KHẢO SÁT GIÁ -->
+  <section id="tab-gia" class="hidden space-y">
+    <div class="card card-pad">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:14px;color:var(--navy);">Phiếu khảo sát giá thuê tương đương</h2>
+          <p class="sub">Quy về <strong>đ/m² sàn chưa thuế</strong> so trung vị (±3%). Tự động kiểm tra ngưỡng doanh thu cá nhân 1 tỷ đ/năm (NĐ 141/2026).</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12px;align-items:center;">
+          <label>Ngưỡng miễn thuế (đ/năm): <input id="gia-nguong" type="number" inputmode="numeric" step="50000000" class="inp" style="width:130px;display:inline-block;text-align:right;"></label>
+          <label>Thuế suất (%): <input id="gia-thuesuat" type="number" inputmode="decimal" step="0.5" class="inp" style="width:70px;display:inline-block;text-align:right;"></label>
+        </div>
+      </div>
+
+      <div class="tbl-wrap desktop-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vai trò</th>
+              <th>Mặt bằng</th>
+              <th class="tr">DT sàn (m²)</th>
+              <th class="tr">Giá thuê (đ/th)</th>
+              <th class="tc">Gồm thuế?</th>
+              <th class="tc">Chủ nhà</th>
+              <th class="tc">DT năm vs 1 tỷ</th>
+              <th class="tr">Chưa thuế (đ/th)</th>
+              <th class="tr">đ/m² chưa thuế</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-gia"></tbody>
+        </table>
+      </div>
+      <div id="mobile-gia" class="mobile-cards" style="padding:0;"></div>
+
+      <div id="gia-summary" class="grid-3" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: HƯỚNG DẪN -->
+  <section id="tab-huongdan" class="hidden space-y">
+    <div class="card card-pad">
+      <h2 style="margin:0 0 10px;font-size:14px;color:var(--navy);">Quy tắc xếp hạng &amp; kết luận GĐ0 (chuẩn v6)</h2>
+      <div class="grid-3" style="font-size:12px;">
+        <div class="rm-box rm-2">
+          <strong>Hạng A (≥ 75 điểm)</strong><br>
+          Kết luận <strong>Đạt</strong> khi mọi cổng Đ/N/A, không DC/CXM và B5.1, B5.2, B4.3 = 2đ. Nếu còn chờ hồ sơ/DC → <strong>A · Đạt có điều kiện (chờ hồ sơ)</strong>.
+        </div>
+        <div class="rm-box rm-1">
+          <strong>Hạng B (65 – &lt; 75 điểm)</strong><br>
+          Kết luận <strong>B · Đạt có điều kiện (chờ hồ sơ)</strong>. Đủ điều kiện đưa vào GĐ1 (dự phòng hoặc xin ngoại lệ nếu có DC).
+        </div>
+        <div class="rm-box rm-0">
+          <strong>Hạng C (&lt; 65 điểm / K / ⚑ = 0)</strong><br>
+          Kết luận <strong>C · Không đạt</strong>. Loại khỏi danh sách đàm phán GĐ1, chỉ giữ làm giá tham chiếu thị trường.
+        </div>
+      </div>
+      <p style="font-size:12px;color:#475569;margin:10px 0 0;">
+        <strong>Điểm /100</strong> = <code>ROUND(Σ(điểm × trọng số) ÷ Σ(trọng số áp dụng) × 50, 1)</code>.
+        <strong>B5.1 (Pháp lý):</strong> chủ nhà xác nhận đủ ĐK + đã xem bản chụp hồ sơ pháp lý là đạt 2đ (V2 đối chiếu gốc).
+        <strong>B5.2 (Lối vào, bảng hiệu &amp; PCCC):</strong> nhà không thuộc diện bắt buộc PCCC được 2đ luôn khi đảm bảo lối vào &amp; bảng hiệu.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><h2>Bộ 10 tiêu chí &amp; thang điểm (0 / 1 / 2)</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="tc" style="width:62px;">Mã</th>
+              <th style="width:185px;">Tiêu chí</th>
+              <th class="tc" style="width:46px;">TS</th>
+              <th style="color:var(--green);">Mức 2 điểm</th>
+              <th style="color:var(--amber);">Mức 1 điểm</th>
+              <th style="color:var(--red);">Mức 0 điểm</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-rubric"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+  <div class="bnav-grid">
+    <button data-tab="tonghop" class="bnav-btn active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Tổng hợp</span>
+    </button>
+    <button data-tab="chamdiem" class="bnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Chấm điểm</span>
+    </button>
+    <button data-tab="gia" class="bnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg>
+      <span>Giá thuê</span>
+    </button>
+    <button data-tab="huongdan" class="bnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>Hướng dẫn</span>
+    </button>
+  </div>
+</nav>
+
+<div id="toast-box"></div>
+
+<!-- Confirm Modal -->
+<div id="confirm-modal" class="modal-bg hidden">
+  <div class="modal-card">
+    <h3 id="confirm-title" style="margin:0 0 6px;font-size:15px;color:var(--navy);">Xác nhận</h3>
+    <p id="confirm-msg" style="margin:0 0 16px;font-size:13px;color:var(--muted);"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button id="confirm-cancel" class="btn btn-light">Hủy</button>
+      <button id="confirm-ok" class="btn" style="background:var(--red);border-color:var(--red);">Đồng ý</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sync to Drive Modal -->
+<div id="sync-modal" class="modal-bg hidden">
+  <div class="modal-card">
+    <h3 style="margin:0 0 10px;font-size:15px;color:var(--navy);">☁ Gửi bộ khảo sát về Drive</h3>
+    <div id="sync-info" class="sync-info"></div>
+    <label class="sync-field">Người khảo sát *
+      <input id="sync-nguoiks" type="text" class="inp" placeholder="Họ tên người khảo sát" autocomplete="name">
+    </label>
+    <label class="sync-field">Mã truy cập *
+      <input id="sync-ma" type="password" class="inp" placeholder="Mã do Trung tâm cấp" autocomplete="off">
+    </label>
+    <label id="sync-url-wrap" class="sync-field hidden">Link máy chủ (Web App /exec)
+      <input id="sync-url" type="url" class="inp" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+    </label>
+    <p id="sync-msg" class="sync-msg"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button id="sync-cancel" class="btn btn-light">Đóng</button>
+      <button id="sync-send" class="btn btn-primary">☁ Gửi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Image Preview Modal -->
+<div id="img-modal" class="modal-bg hidden">
+  <div class="modal-card" style="max-width:640px;padding:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong id="img-modal-title" style="font-size:13px;color:var(--navy);"></strong>
+      <button id="img-modal-close" class="btn btn-light" style="min-height:30px;padding:4px 10px;">Đóng</button>
+    </div>
+    <img id="img-modal-src" src="" alt="Ảnh hiện trạng" style="width:100%;max-height:70vh;object-fit:contain;border-radius:8px;background:#0f172a;">
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'vietbank_gd0_v6_mobile_desktop_state';
+
+const PHOTO_SLOTS = [
+  { code: 'H1', name: 'Mặt tiền chính diện' },
+  { code: 'H2', name: 'Tầm nhìn ≥ 50 m (trái/phải)' },
+  { code: 'H3', name: 'Vỉa hè & đỗ xe máy/ô tô' },
+  { code: 'H4', name: 'Lòng đường & điểm quay đầu' },
+  { code: 'H5', name: 'Hiện trạng sảnh tầng trệt' },
+  { code: 'H6', name: 'Tầng trên / khu vực kho tiền' }
+];
+
+const CRITERIA = [
+  {
+    code: 'B5.1', group: '1. Pháp lý & PCCC (15%)', name: 'Pháp lý sở hữu & cam kết hồ sơ', w: 0.10, dl: true,
+    vong: 'V1 xác nhận + xem chụp · V2 đối chiếu gốc',
+    m2: 'Chủ nhà xác nhận đủ điều kiện (sổ riêng, không tranh chấp/quy hoạch) VÀ đã xem bản chụp hồ sơ pháp lý (GCN, VB đồng ý NH thế chấp nếu có / QĐ tổ chức).',
+    m1: 'Chủ nhà xác nhận đủ ĐK nhưng chưa có bản chụp hồ sơ PL xem tại chỗ, hoặc nhà đang hoàn công (có GPXD/số nhà) / đồng sở hữu; cam kết bổ sung trước khi ký BB.',
+    m0: 'Có dấu hiệu/xác nhận tranh chấp, thừa kế chưa xong, dính quy hoạch giải tỏa hoặc chủ nhà từ chối cung cấp hồ sơ pháp lý.'
+  },
+  {
+    code: 'B5.2', group: '1. Pháp lý & PCCC (15%)', name: 'Lối vào, quyền sử dụng bảng hiệu & PCCC', w: 0.05, dl: false,
+    vong: 'V1 quan sát · V2 kiểm PCCC',
+    m2: 'Lối vào riêng & toàn quyền bảng hiệu. Về PCCC: nhà KHÔNG thuộc diện bắt buộc trang bị PCCC → ĐƯỢC 2Đ LUÔN; hoặc đủ hồ sơ nghiệm thu PCCC.',
+    m1: 'Chia sẻ lối đi phụ; hoặc thuộc diện PCCC nhưng đang bổ sung thiết bị/hồ sơ nghiệm thu.',
+    m0: 'Không có lối vào riêng/mất quyền bảng hiệu; hoặc thuộc diện PCCC nhưng hẻm cụt không thể nghiệm thu.'
+  },
+  {
+    code: 'B4.1', group: '2. Cơ sở vật chất & Nhận diện (35%)', name: 'Diện tích & công năng (ước thực địa)', w: 0.12, dl: false,
+    vong: 'V1 ước nhanh · V2 đo laser',
+    m2: 'Đạt chuẩn tối thiểu (CN: ≥8 m, ≥480/320 m²; PGD: ≥6 m, ≥320 m²; PGD3: ≥5 m, ≥240 m²); bố trí tốt sảnh + kho tiền + back-office.',
+    m1: 'Dưới chuẩn tối thiểu ≤ 15% (DC – xin ngoại lệ kèm phương án bù) hoặc chia nhiều tầng hơi hẹp.',
+    m0: 'Dưới chuẩn sâu (> 15%) hoặc mặt bằng méo/hẹp không bố trí được sảnh & kho tiền.'
+  },
+  {
+    code: 'B2.1', group: '2. Cơ sở vật chất & Nhận diện (35%)', name: 'Tuyến đường, tiếp cận & đỗ xe', w: 0.10, dl: false,
+    vong: 'V1 thực địa + Google Maps',
+    m2: 'Lòng đường ≥ 10 m, 2 chiều không dải phân cách (hoặc quay đầu < 50 m); vỉa hè đậu > 8 xe máy & đỗ ô tô.',
+    m1: 'Lòng đường ≥ 10 m nhưng có 1 hạn chế vừa (quay đầu 50 m–1 km; đường 1 chiều; hoặc khó đỗ ô tô).',
+    m0: 'Lòng đường < 10 m (K – loại trực tiếp), quay đầu > 1 km hoặc không có chỗ để xe máy.'
+  },
+  {
+    code: 'B4.2', group: '2. Cơ sở vật chất & Nhận diện (35%)', name: 'Nhận diện & tầm nhìn', w: 0.08, dl: false,
+    vong: 'V1 thực địa (ảnh 2 hướng)',
+    m2: 'Tầm nhìn mặt tiền ≥ 50 m hai hướng không bị che khuất; ưu tiên lô góc 2 mặt tiền.',
+    m1: 'Tầm nhìn 20 – < 50 m hoặc che nhẹ bởi cây xanh/biển vẫy xử lý được khi cải tạo.',
+    m0: 'Tầm nhìn < 20 m, khuất sâu, bị che chắn cố định không khắc phục được.'
+  },
+  {
+    code: 'B4.3', group: '2. Cơ sở vật chất & Nhận diện (35%)', name: 'Kết cấu & hiện trạng vật lý', w: 0.05, dl: true,
+    vong: 'V1 quan sát · V2 XDCB dự toán',
+    m2: 'BTCT (cấp 3+), khô ráo không nứt dột, sàn phẳng ít cột giữa, có sẵn điện 3 pha.',
+    m1: 'BTCT còn chắc nhưng cũ vừa, cần sơn sửa, chống thấm nhẹ hoặc nâng cấp điện 3 pha.',
+    m0: 'Xuống cấp/nứt lún rõ, dột nặng, sàn yếu khó cải tạo hoặc chủ nhà cấm cải tạo.'
+  },
+  {
+    code: 'B1.1', group: '3. Tiềm năng thị trường & Mạng lưới (40%)', name: 'Tiềm năng thương mại & tiện ích', w: 0.15, dl: true,
+    vong: 'V1 thực địa + Google Maps',
+    m2: 'Trong/sát (≤ 200 m) chợ, TTTM, siêu thị, phố KD sầm uất, cụm văn phòng hoặc KCN đông người.',
+    m1: 'KD ổn định nhưng nhỏ lẻ; trường học/bệnh viện/cơ quan ở mức khá trong 500 m – 1 km.',
+    m0: 'Khu thuần nông, giao thương yếu, vắng khách, không hợp định hướng bán lẻ.'
+  },
+  {
+    code: 'B1.2', group: '3. Tiềm năng thị trường & Mạng lưới (40%)', name: 'Mật độ KD (mẫu 20 căn) & dân cư', w: 0.15, dl: true,
+    vong: 'V1 đếm 10 căn mỗi bên',
+    m2: '≥ 16/20 căn liền kề (≥ 80%) đang mở KD ổn định; khu dân cư/chung cư hiện hữu đông đúc.',
+    m1: '12–15/20 căn (60%–75%) đang KD ổn định; dân cư ổn định hoặc KĐT đang lấp đầy.',
+    m0: '< 12/20 căn (< 60%) đang KD; nhiều mặt bằng bỏ trống kéo dài.'
+  },
+  {
+    code: 'B3.1', group: '3. Tiềm năng thị trường & Mạng lưới (40%)', name: 'Khoảng cách mạng lưới & cụm TCTD', w: 0.10, dl: false,
+    vong: 'V1 Google Maps chỉ đường',
+    m2: 'Cách TTKD VB khác > 1,5 km (lõi) / > 2,0 km (tỉnh khác) VÀ có TCTD khác cùng tuyến/1 km (chưa có TTKD: N/A).',
+    m1: 'Đúng ngưỡng biên khoảng cách HOẶC đạt khoảng cách nhưng ít/chưa có TCTD cạnh tranh.',
+    m0: 'Dưới ngưỡng khoảng cách (loại trực tiếp K trừ khi có ngoại lệ Ban PTML).'
+  },
+  {
+    code: 'B5.3', group: '4. An ninh & Vận hành (10%)', name: 'An ninh, ngập úng & tiếp quỹ', w: 0.10, dl: false,
+    vong: 'V1 hỏi 2 hộ kế bên',
+    m2: '2 hộ xác nhận không ngập úng, ít kẹt xe, an ninh tốt; xe chở tiền dừng ≤ 15 m, có chỗ ATM.',
+    m1: 'Có 1 điểm trừ nhẹ (đọng nước nhẹ/đông xe 17h–18h/cần thêm bảo vệ) xử lý được.',
+    m0: 'Ngập úng thường xuyên, an ninh phức tạp hoặc cấm xe chở tiền tiếp cận.'
+  }
+];
+
+const MH_STANDARDS = {
+  CN:   { label: 'CN (MH1)', ngang: 8, dt: 480, dtTttm: 320, sanh: 115 },
+  PGD:  { label: 'PGD (MH2)', ngang: 6, dt: 320, dtTttm: 320, sanh: 66 },
+  PGD3: { label: 'PGD3 (MH3)', ngang: 5, dt: 240, dtTttm: 240, sanh: 58 }
+};
+
+function getHaiDuongSample() {
+  return {
+    don_vi: 'PGD Ngô Quyền (Hải Dương cũ – nay TP. Hải Phòng)',
+    loai: 'PGD', khu_vuc_loi: true, co_ttkd: true,
+    gia_nguong: 1000000000, gia_thuesuat: 10, sortByRank: true,
+    sites: [
+      {
+        id: 'mb1', ten: 'MB1 – 133 Thanh Niên',
+        dia_chi: '133 Thanh Niên, P. Lê Thanh Nghị, TP. Hải Phòng (Hải Dương cũ)',
+        kieu: 'nha_pho', ngang: 8.0, tong_dt: 720, sanh: '', long_duong: 14, khoang_cach_km: 44.5,
+        ko: { phap_ly: 'CXM', ket_cau: 'Đ', pccc: 'CXM', an_ninh: 'CXM', loi_vao: 'Đ', quay_dau: 'Đ' },
+        diem: { 'B5.1': 1, 'B5.2': 1, 'B4.1': 2, 'B2.1': 2, 'B4.2': 2, 'B4.3': 2, 'B1.1': 2, 'B1.2': 1, 'B3.1': 2, 'B5.3': 1 },
+        helpers: { b12_l: '', b12_r: '', b53_ngap: false, b53_anninh: false, b53_xetien: false },
+        photos: {},
+        notes: {
+          'B5.1': 'Chưa có bản chụp GCN/VB thế chấp trong hồ sơ KS',
+          'B5.2': 'Nguyên căn, toàn quyền bảng hiệu; 4 tầng 720 m² chờ xác nhận diện/hồ sơ PCCC',
+          'B4.1': '720 m² vượt chuẩn MH2 (320 m²); đo lại mâu thuẫn ngang 8×20 vs 7×15 m',
+          'B1.2': 'Chưa đếm mẫu 20 căn liền kề – tạm chấm 1đ chờ thực địa',
+          'B5.3': 'Chưa phỏng vấn 2 hộ kế bên về ngập/an ninh & điểm dừng xe tiền'
+        },
+        gia: { dt_san: 720, tien_thue: 70000000, gom_thue: false, chu_nha: 'Cá nhân', ghichu: 'Ms Thiết – 0912 655 999' }
+      },
+      {
+        id: 'mb2', ten: 'MB2 – 262 Ngô Quyền',
+        dia_chi: '262 Ngô Quyền, P. Tứ Minh, TP. Hải Phòng (Hải Dương cũ)',
+        kieu: 'nha_pho', ngang: '', tong_dt: 500, sanh: '', long_duong: 14, khoang_cach_km: 47.0,
+        ko: { phap_ly: 'CXM', ket_cau: 'Đ', pccc: 'CXM', an_ninh: 'CXM', loi_vao: 'CXM', quay_dau: 'Đ' },
+        diem: { 'B5.1': 1, 'B5.2': 1, 'B4.1': 2, 'B2.1': 2, 'B4.2': 1, 'B4.3': 2, 'B1.1': 2, 'B1.2': 1, 'B3.1': 2, 'B5.3': 1 },
+        helpers: { b12_l: '', b12_r: '', b53_ngap: false, b53_anninh: false, b53_xetien: true },
+        photos: {},
+        notes: {
+          'B5.1': 'Chưa có bản chụp GCN/VB thế chấp',
+          'B5.2': 'Thuê 1 phần T1 tòa 3 tầng 3.000 m² – chờ xác nhận lối riêng, bảng hiệu & PCCC toàn tòa',
+          'B4.1': '500 m² trên 1 sàn T1; cần đo lại chiều ngang phần thuê',
+          'B1.2': 'Chưa đếm mẫu 20 căn liền kề – tạm chấm 1đ chờ thực địa',
+          'B5.3': 'Sân rộng thuận lợi xe tiền; chưa phỏng vấn 2 hộ kế bên'
+        },
+        gia: { dt_san: 500, tien_thue: 85000000, gom_thue: false, chu_nha: 'Tổ chức', ghichu: 'Mr Quỳnh – 0936 868 619' }
+      },
+      {
+        id: 'mb3', ten: 'MB3 – 224 Trường Chinh',
+        dia_chi: '224 Trường Chinh, P. Tứ Minh, TP. Hải Phòng (Hải Dương cũ)',
+        kieu: 'nha_pho', ngang: 20.0, tong_dt: 400, sanh: '', long_duong: 14, khoang_cach_km: 47.2,
+        ko: { phap_ly: 'CXM', ket_cau: 'CXM', pccc: 'CXM', an_ninh: 'CXM', loi_vao: 'CXM', quay_dau: 'Đ' },
+        diem: { 'B5.1': 1, 'B5.2': 1, 'B4.1': 2, 'B2.1': 2, 'B4.2': 2, 'B4.3': 1, 'B1.1': 2, 'B1.2': 1, 'B3.1': 2, 'B5.3': 1 },
+        helpers: { b12_l: '', b12_r: '', b53_ngap: false, b53_anninh: false, b53_xetien: false },
+        photos: {},
+        notes: {
+          'B5.1': 'Thiếu file KS chi tiết, SĐT chủ nhà & bản chụp GCN; đòi cọc 6 tháng',
+          'B5.2': 'Thuê T1 biệt thự 3 tầng – chờ xác nhận lối riêng, bảng hiệu & PCCC',
+          'B4.3': 'Thiếu BC KS chi tiết – cần kiểm tra điện/chống thấm/tải sàn',
+          'B1.2': 'Chưa đếm mẫu 20 căn liền kề – tạm chấm 1đ chờ thực địa'
+        },
+        gia: { dt_san: 400, tien_thue: 100000000, gom_thue: false, chu_nha: 'Tổ chức', ghichu: 'Thiếu SĐT chủ nhà' }
+      },
+      {
+        id: 'mb4', ten: 'MB4 – 306 Trường Chinh',
+        dia_chi: '306 Trường Chinh, P. Lê Thanh Nghị, TP. Hải Phòng (Hải Dương cũ)',
+        kieu: 'nha_pho', ngang: 8.1, tong_dt: 240, sanh: '', long_duong: 14, khoang_cach_km: 47.1,
+        ko: { phap_ly: 'CXM', ket_cau: 'Đ', pccc: 'N/A', an_ninh: 'CXM', loi_vao: 'Đ', quay_dau: 'Đ' },
+        diem: { 'B5.1': 1, 'B5.2': 2, 'B4.1': 0, 'B2.1': 1, 'B4.2': 1, 'B4.3': 2, 'B1.1': 2, 'B1.2': 1, 'B3.1': 2, 'B5.3': 1 },
+        helpers: { b12_l: '', b12_r: '', b53_ngap: false, b53_anninh: false, b53_xetien: false },
+        photos: {},
+        notes: {
+          'B5.2': 'Nguyên căn, toàn quyền bảng hiệu; nhà phố 2,5 tầng 240 m² không thuộc diện PCCC → 2đ luôn',
+          'B4.1': '240 m² hụt 25% (>15%) so chuẩn PGD MH2 (320 m²) → 0đ',
+          'B2.1': 'Đường đôi ~14 m nhưng đỗ ô tô sát lề hạn chế'
+        },
+        gia: { dt_san: 240, tien_thue: 60000000, gom_thue: false, chu_nha: 'Cá nhân', ghichu: 'Ms Minh – 0924 827 699' }
+      }
+    ]
+  };
+}
+
+function getBlankSample() {
+  return {
+    don_vi: 'TTKD / PGD [Tên đơn vị]',
+    loai: 'PGD', khu_vuc_loi: false, co_ttkd: true,
+    gia_nguong: 1000000000, gia_thuesuat: 10, sortByRank: true,
+    sites: [{
+      id: 'mb1', ten: 'MB1 – [Địa chỉ]', dia_chi: '', kieu: 'nha_pho',
+      ngang: '', tong_dt: '', sanh: '', long_duong: '', khoang_cach_km: '',
+      ko: { phap_ly: 'CXM', ket_cau: 'CXM', pccc: 'CXM', an_ninh: 'CXM', loi_vao: 'CXM', quay_dau: 'CXM' },
+      diem: { 'B5.1': null, 'B5.2': null, 'B4.1': null, 'B2.1': null, 'B4.2': null, 'B4.3': null, 'B1.1': null, 'B1.2': null, 'B3.1': null, 'B5.3': null },
+      helpers: { b12_l: '', b12_r: '', b53_ngap: false, b53_anninh: false, b53_xetien: false },
+      photos: {}, notes: {}, gia: { dt_san: '', tien_thue: '', gom_thue: false, chu_nha: 'Cá nhân', ghichu: '' }
+    }]
+  };
+}
+
+let state = loadState();
+let selectedSiteId = state.sites[0]?.id || null;
+let onlyCxmFilter = false;
+let expandedRubrics = {};
+let confirmCb = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && Array.isArray(p.sites) && p.sites.length > 0) return p;
+    }
+  } catch (e) {}
+  return getHaiDuongSample();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const st = document.getElementById('save-status');
+    if (st) st.textContent = `Offline · Đã lưu ${hh}:${mm}`;
+    const sm = document.getElementById('storage-meter');
+    if (sm) {
+      const mb = (new Blob([JSON.stringify(state)]).size / (1024 * 1024));
+      sm.textContent = `Bộ nhớ đã dùng: ${mb.toFixed(2).replace('.', ',')} / 4,5 MB`;
+      sm.style.color = mb > 3.5 ? 'var(--red)' : 'var(--muted)';
+    }
+  } catch (e) {
+    showToast('Bộ nhớ trình duyệt đầy (hãy xóa bớt ảnh lớn)', 'err');
+  }
+}
+
+function showToast(msg, tone = 'ok') {
+  const box = document.getElementById('toast-box');
+  const el = document.createElement('div');
+  el.className = 'toast' + (tone === 'err' ? ' err' : '');
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+
+function openConfirm(title, msg, onOk) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-msg').textContent = msg;
+  confirmCb = onOk;
+  document.getElementById('confirm-modal').classList.remove('hidden');
+}
+document.getElementById('confirm-cancel').addEventListener('click', () => {
+  document.getElementById('confirm-modal').classList.add('hidden');
+  confirmCb = null;
+});
+document.getElementById('confirm-ok').addEventListener('click', () => {
+  const cb = confirmCb;
+  document.getElementById('confirm-modal').classList.add('hidden');
+  confirmCb = null;
+  if (cb) cb();
+});
+
+document.getElementById('img-modal-close').addEventListener('click', () => {
+  document.getElementById('img-modal').classList.add('hidden');
+});
+document.getElementById('img-modal').addEventListener('click', e => {
+  if (e.target.id === 'img-modal') document.getElementById('img-modal').classList.add('hidden');
+});
+
+function numOrNull(v) {
+  if (v === '' || v === null || v === undefined) return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function detectConflicts(site, ev) {
+  const map = {};
+  const ld = numOrNull(site.long_duong);
+  if (ld !== null && ld < 10 && site.diem['B2.1'] !== 0) {
+    map['B2.1'] = `Lòng đường ${ld} m < 10 m (loại K) nhưng B2.1 đang chấm ${site.diem['B2.1'] ?? 'CXM'}đ — nên đặt 0đ.`;
+  }
+  const dt = numOrNull(site.tong_dt);
+  if (dt !== null && dt < ev.dtMin * 0.85 && site.diem['B4.1'] !== 0) {
+    const pct = Math.round((1 - dt / ev.dtMin) * 100);
+    map['B4.1'] = `Tổng DT ${dt} m² hụt ${pct}% (>15%) so chuẩn ${ev.dtMin} m² nhưng B4.1 đang chấm ${site.diem['B4.1'] ?? 'CXM'}đ — nên đặt 0đ.`;
+  }
+  const kc = numOrNull(site.khoang_cach_km);
+  if (state.co_ttkd && kc !== null && kc < ev.kcMin && site.diem['B3.1'] !== 0) {
+    map['B3.1'] = `Khoảng cách ${kc} km < ${ev.kcMin} km (loại K) nhưng B3.1 đang chấm ${site.diem['B3.1'] ?? 'CXM'}đ — nên đặt 0đ.`;
+  }
+  if (!state.co_ttkd && site.diem['B3.1'] !== 'N/A') {
+    map['B3.1'] = 'Địa bàn chưa có TTKD Vietbank → B3.1 cần đặt N/A.';
+  }
+  return map;
+}
+
+function evalSite(site) {
+  const std = MH_STANDARDS[state.loai] || MH_STANDARDS.PGD;
+  const dtMin = (state.loai === 'CN' && site.kieu === 'tttm') ? std.dtTttm : std.dt;
+  const kcMin = state.khu_vuc_loi ? 1.5 : 2.0;
+
+  const ngang = numOrNull(site.ngang);
+  const tongDt = numOrNull(site.tong_dt);
+  const sanh = numOrNull(site.sanh);
+  const longDuong = numOrNull(site.long_duong);
+  const kc = numOrNull(site.khoang_cach_km);
+
+  const koChecks = {
+    ngang: ngang === null ? 'CXM' : (ngang >= std.ngang ? 'Đ' : 'DC'),
+    tong_dt: tongDt === null ? 'CXM' : (tongDt >= dtMin ? 'Đ' : 'DC'),
+    sanh: sanh === null ? 'CXM' : (sanh >= std.sanh ? 'Đ' : 'DC'),
+    long_duong: longDuong === null ? 'CXM' : (longDuong >= 10 ? 'Đ' : 'K'),
+    khoang_cach: !state.co_ttkd ? 'N/A' : (kc === null ? 'CXM' : (kc >= kcMin ? 'Đ' : 'K')),
+    phap_ly: site.ko.phap_ly || 'CXM',
+    ket_cau: site.ko.ket_cau || 'CXM',
+    pccc: site.ko.pccc || 'CXM',
+    an_ninh: site.ko.an_ninh || 'CXM',
+    loi_vao: site.ko.loi_vao || 'CXM'
+  };
+
+  let countK = 0, countDC = 0, cxmHS = 0, cxmKhac = 0;
+  Object.entries(koChecks).forEach(([k, val]) => {
+    if (val === 'K') countK++;
+    else if (val === 'DC') countDC++;
+    else if (val === 'CXM') {
+      if (k === 'phap_ly' || k === 'pccc') cxmHS++;
+      else cxmKhac++;
+    }
+  });
+
+  let raw = 0, wApp = 0, dl0 = [], diem1HS = [], cxmDiem = [], scoredCount = 0;
+  CRITERIA.forEach(c => {
+    const val = site.diem[c.code];
+    if (val === null || val === undefined || val === '') { cxmDiem.push(c.code); return; }
+    scoredCount++;
+    if (val === 'N/A') return;
+    const v = Number(val);
+    raw += v * c.w;
+    wApp += c.w;
+    if (c.dl && v === 0) dl0.push(c.code);
+    if (['B5.1', 'B5.2', 'B4.3'].includes(c.code) && v === 1) diem1HS.push(c.code);
+  });
+
+  const score = wApp > 0 ? Math.round((raw / wApp) * 50 * 10) / 10 : 0;
+
+  let ketLuan, hang, badgeCls;
+  if (countK > 0 || dl0.length > 0 || (wApp > 0 && score < 65)) {
+    ketLuan = 'Không đạt'; hang = 'C'; badgeCls = 'b-red';
+  } else if (koChecks.khoang_cach === 'CXM') {
+    ketLuan = 'Chưa xác minh khoảng cách'; hang = '—'; badgeCls = 'b-gray';
+  } else if (wApp === 0) {
+    ketLuan = 'Chưa chấm điểm'; hang = '—'; badgeCls = 'b-gray';
+  } else {
+    hang = score >= 75 ? 'A' : 'B';
+    const hasCond = score < 75 || countDC > 0 || cxmHS > 0 || cxmKhac > 0 || diem1HS.length > 0 || cxmDiem.length > 0;
+    ketLuan = hasCond ? 'Đạt có điều kiện (chờ hồ sơ)' : 'Đạt';
+    badgeCls = hasCond ? 'b-amber' : 'b-green';
+  }
+
+  const ev = {
+    std, dtMin, kcMin, koChecks, countK, countDC, cxmHS, cxmKhac,
+    dl0, diem1HS, cxmDiem, scoredCount, score, ketLuan, hang, badgeCls,
+    eligible: hang === 'A' || hang === 'B'
+  };
+  ev.conflicts = detectConflicts(site, ev);
+  return ev;
+}
+
+function fmtNum(n, dec = 1) { return n.toLocaleString('vi-VN', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+function fmtMoney(n) { return Number.isFinite(n) ? Math.round(n).toLocaleString('vi-VN') : '—'; }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+function computeAllRanks() {
+  const results = state.sites.map((s, idx) => ({ site: s, ev: evalSite(s), origIdx: idx }));
+  const eligible = results.filter(r => r.ev.eligible).sort((a, b) => b.ev.score - a.ev.score);
+  const rankMap = {};
+  eligible.forEach((r, i) => { rankMap[r.site.id] = i + 1; });
+  return results.map(r => ({ ...r, rank: rankMap[r.site.id] || null }));
+}
+
+function getOrderedResults(ranked) {
+  if (!state.sortByRank) return ranked;
+  return [...ranked].sort((a, b) => {
+    if (a.rank && b.rank) return a.rank - b.rank;
+    if (a.rank) return -1;
+    if (b.rank) return 1;
+    return b.ev.score - a.ev.score;
+  });
+}
+
+function renderAll() {
+  document.getElementById('cfg-donvi').value = state.don_vi || '';
+  document.getElementById('cfg-nguoiks').value = getNguoiKS();
+  document.getElementById('cfg-loai').value = state.loai || 'PGD';
+  document.getElementById('cfg-loi').checked = !!state.khu_vuc_loi;
+  document.getElementById('cfg-cottkd').checked = !!state.co_ttkd;
+  document.getElementById('btn-toggle-sort').textContent = state.sortByRank ? 'Sắp xếp: Theo ưu tiên' : 'Sắp xếp: Thứ tự nhập';
+  document.getElementById('print-donvi').textContent = `BẢNG CHẤM ĐIỂM MẶT BẰNG THUÊ MỚI (GĐ0 – v6) · ${state.don_vi || ''}`;
+  document.getElementById('print-meta').textContent = `Chuẩn: ${MH_STANDARDS[state.loai].label} · Khu vực lõi: ${state.khu_vuc_loi ? 'Có (≥1,5 km)' : 'Không (≥2,0 km)'} · Ngày in: ${new Date().toLocaleDateString('vi-VN')}`;
+
+  const ranked = computeAllRanks();
+  const ordered = getOrderedResults(ranked);
+  renderKPI(ranked);
+  renderTongHop(ordered);
+  renderMatrix(ordered);
+  renderSvgChart(ordered);
+  renderSiteSelector(ranked);
+  renderSiteEditor();
+  renderGia(ordered);
+  renderRubric();
+  saveState();
+}
+
+function renderKPI(ranked) {
+  const total = ranked.length;
+  const hangA = ranked.filter(r => r.ev.hang === 'A').length;
+  const hangB = ranked.filter(r => r.ev.hang === 'B').length;
+  const failC = ranked.filter(r => r.ev.hang === 'C').length;
+  const best = ranked.find(r => r.rank === 1);
+  const cards = [
+    { lbl: 'Tổng mặt bằng', val: total, sub: `Chuẩn ${MH_STANDARDS[state.loai].label}`, col: 'var(--navy)' },
+    { lbl: 'Hạng A (≥ 75đ)', val: hangA, sub: 'Đạt / Đạt có ĐK', col: 'var(--green)' },
+    { lbl: 'Hạng B (65–<75đ)', val: hangB, sub: 'Đạt có điều kiện', col: 'var(--amber)' },
+    { lbl: best ? `Ưu tiên 1` : 'Không đạt (C)', val: best ? `${fmtNum(best.ev.score)}đ` : failC, sub: best ? best.site.ten : 'Cần khảo sát thêm', col: best ? 'var(--green)' : 'var(--red)' }
+  ];
+  document.getElementById('kpi-strip').innerHTML = cards.map(c => `
+    <div class="card kpi" style="border-top:3px solid ${c.col};">
+      <div class="kpi-lbl">${esc(c.lbl)}</div>
+      <div class="kpi-val" style="color:${c.col};">${esc(String(c.val))}</div>
+      <div class="kpi-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.sub)}</div>
+    </div>
+  `).join('');
+}
+
+function renderTongHop(ordered) {
+  // Desktop table
+  const tbody = document.getElementById('tbody-tonghop');
+  tbody.innerHTML = ordered.map(r => {
+    const { site, ev, rank } = r;
+    const rankHtml = rank ? `<span class="rank-pill ${rank === 1 ? 'rank-1' : 'rank-n'}">${rank}</span>` : `<span style="color:#94a3b8;font-weight:700;">—</span>`;
+    const scoreCol = ev.score >= 75 ? 'var(--green)' : (ev.score >= 65 ? 'var(--amber)' : 'var(--red)');
+    const warnCount = Object.keys(ev.conflicts).length;
+    return `
+      <tr>
+        <td class="tc">${rankHtml}</td>
+        <td>
+          <button data-goto="${site.id}" style="background:none;border:none;padding:0;font-weight:700;color:var(--navy);text-align:left;font-size:12px;">${esc(site.ten)}</button>
+          ${warnCount ? `<span class="badge b-red" style="margin-left:4px;font-size:10px;padding:1px 5px;">⚠ ${warnCount}</span>` : ''}
+          <div style="font-size:11px;color:#94a3b8;max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(site.dia_chi || 'Chưa nhập địa chỉ')}</div>
+        </td>
+        <td class="tc" style="white-space:nowrap;">
+          <span style="color:${ev.countK ? 'var(--red);font-weight:700' : '#64748b'};">${ev.countK}</span> /
+          <span style="color:${ev.countDC ? 'var(--amber);font-weight:700' : '#64748b'};">${ev.countDC}</span> /
+          <span style="color:${ev.dl0.length ? 'var(--red);font-weight:700' : '#64748b'};">${ev.dl0.length}</span>
+        </td>
+        <td class="tc">${ev.cxmHS} / ${ev.cxmKhac}</td>
+        <td class="tc" style="font-weight:800;font-size:13px;color:${scoreCol};">${fmtNum(ev.score)}</td>
+        <td><span class="badge ${ev.badgeCls}">${ev.hang} · ${ev.ketLuan}</span></td>
+      </tr>
+    `;
+  }).join('');
+
+  // Mobile cards
+  const mbox = document.getElementById('mobile-tonghop');
+  mbox.innerHTML = ordered.map(r => {
+    const { site, ev, rank } = r;
+    const scoreCol = ev.score >= 75 ? 'var(--green)' : (ev.score >= 65 ? 'var(--amber)' : 'var(--red)');
+    const warnCount = Object.keys(ev.conflicts).length;
+    return `
+      <div class="m-card" data-goto="${site.id}" style="cursor:pointer;">
+        <div class="m-card-top">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            ${rank ? `<span class="rank-pill ${rank === 1 ? 'rank-1' : 'rank-n'}">${rank}</span>` : `<span class="rank-pill" style="background:#f1f5f9;color:#94a3b8;">—</span>`}
+            <div style="min-width:0;">
+              <div style="font-weight:700;color:var(--navy);font-size:13.5px;">${esc(site.ten)}</div>
+              <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(site.dia_chi || 'Chưa nhập địa chỉ')}</div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-size:20px;font-weight:800;color:${scoreCol};line-height:1;">${fmtNum(ev.score)}</div>
+            <div style="font-size:10px;color:#94a3b8;">/100 đ</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+          <span class="badge ${ev.badgeCls}">${ev.hang} · ${ev.ketLuan}</span>
+          <span style="font-size:11px;color:var(--muted);">K:${ev.countK} · DC:${ev.countDC} · CXM:${ev.cxmHS}/${ev.cxmKhac}${warnCount ? ` · <strong style="color:var(--red);">⚠${warnCount}</strong>` : ''}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('#tbody-tonghop [data-goto], #mobile-tonghop [data-goto]').forEach(el => {
+    el.addEventListener('click', () => {
+      selectedSiteId = el.dataset.goto;
+      switchTab('chamdiem');
+      renderSiteSelector(computeAllRanks());
+      renderSiteEditor();
+    });
+  });
+}
+
+function renderSvgChart(ordered) {
+  const rowH = 42, padL = 132, padR = 44, padT = 22, padB = 24, w = 480;
+  const h = padT + Math.max(ordered.length, 1) * rowH + padB;
+  const plotW = w - padL - padR;
+  const xOf = v => padL + (Math.max(0, Math.min(100, v)) / 100) * plotW;
+
+  const gridLines = [0, 25, 50, 75, 100].map(v => {
+    const x = xOf(v);
+    return `<line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="#e2e8f0" stroke-width="1"/>
+            <text x="${x}" y="${h - 7}" text-anchor="middle" font-size="10" fill="#5B6D84">${v}</text>`;
+  }).join('');
+
+  const bars = ordered.map((r, i) => {
+    const y = padT + i * rowH + 8;
+    const bw = Math.max(2, (r.ev.score / 100) * plotW);
+    const col = r.ev.hang === 'C' ? '#D71920' : (r.ev.ketLuan === 'Đạt' ? '#0E7C47' : '#D9820B');
+    const lbl = r.site.ten.length > 19 ? r.site.ten.slice(0, 19) + '…' : r.site.ten;
+    return `
+      <text x="${padL - 8}" y="${y + 15}" text-anchor="end" font-size="11" font-weight="600" fill="#1B2B44">${esc(lbl)}</text>
+      <rect x="${padL}" y="${y}" width="${bw}" height="22" rx="5" fill="${col}" opacity="0.92"/>
+      <text x="${padL + bw + 6}" y="${y + 15}" font-size="11" font-weight="700" fill="${col}">${fmtNum(r.ev.score)}</text>
+    `;
+  }).join('');
+
+  const x65 = xOf(65), x75 = xOf(75);
+  const thresholds = `
+    <line x1="${x65}" y1="${padT - 4}" x2="${x65}" y2="${h - padB}" stroke="#D71920" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="${x65}" y="${padT - 7}" text-anchor="middle" font-size="10" font-weight="700" fill="#D71920">65</text>
+    <line x1="${x75}" y1="${padT - 4}" x2="${x75}" y2="${h - padB}" stroke="#0E7C47" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="${x75}" y="${padT - 7}" text-anchor="middle" font-size="10" font-weight="700" fill="#0E7C47">75</text>
+  `;
+
+  document.getElementById('svg-chart').innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">${gridLines}${bars}${thresholds}</svg>`;
+}
+
+function renderMatrix(ordered) {
+  document.getElementById('thead-matrix').innerHTML = `
+    <tr>
+      <th style="text-align:left;min-width:150px;">Mặt bằng</th>
+      ${CRITERIA.map(c => `<th class="tc" title="${esc(c.name)}">${c.code}${c.dl ? '⚑' : ''}<div style="font-size:9px;font-weight:400;color:#94a3b8;">${Math.round(c.w * 100)}%</div></th>`).join('')}
+      <th class="tc">/100</th>
+    </tr>
+  `;
+  document.getElementById('tbody-matrix').innerHTML = ordered.map(r => {
+    const cells = CRITERIA.map(c => {
+      const v = r.site.diem[c.code];
+      const cls = v === 2 ? 'mc-2' : (v === 1 ? 'mc-1' : (v === 0 ? 'mc-0' : (v === 'N/A' ? 'mc-na' : 'mc-cxm')));
+      const txt = v === null || v === undefined ? 'CXM' : String(v);
+      return `<td class="tc"><span class="matrix-cell ${cls}">${txt}</span></td>`;
+    }).join('');
+    return `<tr><td style="text-align:left;font-weight:600;">${esc(r.site.ten)}</td>${cells}<td class="tc" style="font-weight:800;color:var(--navy);">${fmtNum(r.ev.score)}</td></tr>`;
+  }).join('');
+}
+
+function renderSiteSelector(ranked) {
+  if (!state.sites.find(s => s.id === selectedSiteId)) selectedSiteId = state.sites[0]?.id || null;
+  const box = document.getElementById('site-selector');
+  box.innerHTML = ranked.map(r => {
+    const active = r.site.id === selectedSiteId;
+    return `
+      <button data-select-site="${r.site.id}" class="site-tab ${active ? 'active' : ''}">
+        <span>${esc(r.site.ten)}</span>
+        <span class="badge ${active ? '' : r.ev.badgeCls}" style="${active ? 'background:rgba(255,255,255,.2);color:#fff;border-color:transparent;' : ''}">${fmtNum(r.ev.score)} (${r.ev.hang})</span>
+      </button>
+    `;
+  }).join('');
+  box.querySelectorAll('[data-select-site]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedSiteId = btn.dataset.selectSite;
+      renderSiteSelector(computeAllRanks());
+      renderSiteEditor();
+    });
+  });
+}
+
+function statusStyle(v) {
+  if (v === 'Đ') return 'color:var(--green)';
+  if (v === 'DC') return 'color:var(--amber)';
+  if (v === 'K') return 'color:var(--red)';
+  return 'color:var(--muted)';
+}
+
+function renderSiteEditor() {
+  const wrap = document.getElementById('site-editor');
+  const liveBar = document.getElementById('live-bar');
+  const site = state.sites.find(s => s.id === selectedSiteId);
+  if (!site) { wrap.innerHTML = ''; liveBar.innerHTML = ''; return; }
+  if (!site.helpers) site.helpers = { b12_l: '', b12_r: '', b53_ngap: false, b53_anninh: false, b53_xetien: false };
+  if (!site.photos) site.photos = {};
+  const ev = evalSite(site);
+  const koOpts = (vals, cur) => vals.map(v => `<option value="${v}" ${cur === v ? 'selected' : ''}>${v}</option>`).join('');
+
+  // Sticky Live Score Bar
+  const pctDone = Math.round((ev.scoredCount / CRITERIA.length) * 100);
+  liveBar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <strong style="color:var(--navy);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;">${esc(site.ten)}</strong>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="prog-track"><div class="prog-fill" style="width:${pctDone}%;"></div></div>
+        <span style="font-size:11px;color:var(--muted);font-weight:600;">${ev.scoredCount}/10</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <strong style="font-size:18px;color:${ev.score >= 75 ? 'var(--green)' : (ev.score >= 65 ? 'var(--amber)' : 'var(--red)')};">${fmtNum(ev.score)}đ</strong>
+      <span class="badge ${ev.badgeCls}">${ev.hang} · ${ev.ketLuan}</span>
+    </div>
+  `;
+
+  const filteredCriteria = CRITERIA.filter(c => {
+    if (!onlyCxmFilter) return true;
+    const v = site.diem[c.code];
+    return v === null || v === undefined || v === 1 || ev.conflicts[c.code];
+  });
+
+  const siteIdx = state.sites.findIndex(s => s.id === site.id) + 1;
+
+  wrap.innerHTML = `
+    <div class="card card-pad">
+      <div class="grid-2">
+        <div>
+          <label class="lbl">Tên mặt bằng</label>
+          <input data-field="ten" type="text" value="${esc(site.ten)}" class="inp" style="font-weight:700;color:var(--navy);">
+        </div>
+        <div>
+          <label class="lbl">Kiểu mặt bằng</label>
+          <select data-field="kieu" class="inp">
+            <option value="nha_pho" ${site.kieu === 'nha_pho' ? 'selected' : ''}>Nhà phố / nguyên căn / khác</option>
+            <option value="tttm" ${site.kieu === 'tttm' ? 'selected' : ''}>TTTM (CN áp chuẩn ≥ 320 m²)</option>
+          </select>
+        </div>
+        <div style="grid-column:1 / -1;">
+          <label class="lbl">Địa chỉ</label>
+          <input data-field="dia_chi" type="text" value="${esc(site.dia_chi)}" class="inp">
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <h3 style="margin:0 0 10px;font-size:14px;color:var(--navy);">A. Điều kiện loại trực tiếp (LoaiTrucTiep)</h3>
+      <div class="grid-5">
+        <div>
+          <label class="lbl">Ngang (≥ ${ev.std.ngang} m)</label>
+          <input data-field="ngang" type="number" inputmode="decimal" step="0.1" value="${esc(site.ngang)}" placeholder="CXM" class="inp">
+          <div style="font-size:11px;font-weight:700;margin-top:3px;${statusStyle(ev.koChecks.ngang)};">KQ: ${ev.koChecks.ngang}</div>
+        </div>
+        <div>
+          <label class="lbl">Tổng DT (≥ ${ev.dtMin} m²)</label>
+          <input data-field="tong_dt" type="number" inputmode="numeric" step="1" value="${esc(site.tong_dt)}" placeholder="CXM" class="inp">
+          <div style="font-size:11px;font-weight:700;margin-top:3px;${statusStyle(ev.koChecks.tong_dt)};">KQ: ${ev.koChecks.tong_dt}</div>
+        </div>
+        <div>
+          <label class="lbl">Sảnh (≥ ${ev.std.sanh} m²)</label>
+          <input data-field="sanh" type="number" inputmode="numeric" step="1" value="${esc(site.sanh)}" placeholder="CXM" class="inp">
+          <div style="font-size:11px;font-weight:700;margin-top:3px;${statusStyle(ev.koChecks.sanh)};">KQ: ${ev.koChecks.sanh}</div>
+        </div>
+        <div>
+          <label class="lbl">Lòng đường (≥ 10 m)</label>
+          <input data-field="long_duong" type="number" inputmode="decimal" step="0.5" value="${esc(site.long_duong)}" placeholder="CXM" class="inp">
+          <div style="font-size:11px;font-weight:700;margin-top:3px;${statusStyle(ev.koChecks.long_duong)};">KQ: ${ev.koChecks.long_duong}</div>
+        </div>
+        <div>
+          <label class="lbl">Cách VB (≥ ${ev.kcMin} km)</label>
+          <input data-field="khoang_cach_km" type="number" inputmode="decimal" step="0.1" value="${esc(site.khoang_cach_km)}" placeholder="CXM" class="inp">
+          <div style="font-size:11px;font-weight:700;margin-top:3px;${statusStyle(ev.koChecks.khoang_cach)};">KQ: ${ev.koChecks.khoang_cach}</div>
+        </div>
+      </div>
+      <div class="grid-5" style="margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9;">
+        <div><label class="lbl">Pháp lý (GCN/TC)</label><select data-ko="phap_ly" class="inp">${koOpts(['Đ', 'K', 'CXM'], site.ko.phap_ly)}</select></div>
+        <div><label class="lbl">Kết cấu BTCT</label><select data-ko="ket_cau" class="inp">${koOpts(['Đ', 'K', 'CXM'], site.ko.ket_cau)}</select></div>
+        <div><label class="lbl">PCCC (N/A = miễn)</label><select data-ko="pccc" class="inp">${koOpts(['Đ', 'N/A', 'K', 'CXM'], site.ko.pccc)}</select></div>
+        <div><label class="lbl">An toàn kho quỹ</label><select data-ko="an_ninh" class="inp">${koOpts(['Đ', 'K', 'CXM'], site.ko.an_ninh)}</select></div>
+        <div><label class="lbl">Lối riêng &amp; bảng hiệu</label><select data-ko="loi_vao" class="inp">${koOpts(['Đ', 'K', 'CXM'], site.ko.loi_vao)}</select></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h3>B. Chấm điểm 10 tiêu chí (B1.1–B5.3)</h3>
+          <p class="sub">${onlyCxmFilter ? `Đang lọc ${filteredCriteria.length}/10 mục cần xử lý.` : 'Bấm trực tiếp 2 / 1 / 0. Trên điện thoại chạm "Xem mô tả 2/1/0" khi cần tra cứu.'}</p>
+        </div>
+      </div>
+      <div>
+        ${filteredCriteria.length === 0 ? `<div class="card-pad tc" style="color:var(--green);font-weight:700;">Không còn mục CXM hay cảnh báo lệch nào!</div>` : filteredCriteria.map(c => {
+          const cur = site.diem[c.code];
+          const conflict = ev.conflicts[c.code];
+          const isOpen = !!expandedRubrics[c.code];
+          const sbtn = (val, lbl, cls) => `<button data-score-code="${c.code}" data-score-val="${val}" class="sbtn ${cur === val ? cls : ''}">${lbl}</button>`;
+          const noteVal = (site.notes && site.notes[c.code]) || '';
+
+          let helperHtml = '';
+          if (c.code === 'B1.2') {
+            const l = numOrNull(site.helpers.b12_l), r = numOrNull(site.helpers.b12_r);
+            const sum = (l !== null && r !== null) ? l + r : null;
+            helperHtml = `
+              <div class="helper-bar">
+                <strong>Đếm 20 căn (V1):</strong>
+                <label>Trái: <input data-h="b12_l" type="number" inputmode="numeric" min="0" max="10" value="${esc(site.helpers.b12_l)}" class="inp" style="width:62px;display:inline-block;padding:4px 6px;min-height:34px;"></label>
+                <label>Phải: <input data-h="b12_r" type="number" inputmode="numeric" min="0" max="10" value="${esc(site.helpers.b12_r)}" class="inp" style="width:62px;display:inline-block;padding:4px 6px;min-height:34px;"></label>
+                <span>Tổng: <strong>${sum !== null ? `${sum}/20 (${Math.round(sum * 5)}%)` : '—'}</strong></span>
+                <button data-apply-b12="1" class="btn btn-light" style="min-height:34px;padding:4px 10px;">Áp điểm</button>
+              </div>
+            `;
+          } else if (c.code === 'B5.3') {
+            helperHtml = `
+              <div class="helper-bar">
+                <strong>Hỏi 2 hộ (V1):</strong>
+                <label style="cursor:pointer;"><input data-hchk="b53_ngap" type="checkbox" ${site.helpers.b53_ngap ? 'checked' : ''}> Không ngập</label>
+                <label style="cursor:pointer;"><input data-hchk="b53_anninh" type="checkbox" ${site.helpers.b53_anninh ? 'checked' : ''}> An ninh tốt</label>
+                <label style="cursor:pointer;"><input data-hchk="b53_xetien" type="checkbox" ${site.helpers.b53_xetien ? 'checked' : ''}> Xe tiền ≤ 15 m</label>
+                <button data-apply-b53="1" class="btn btn-light" style="min-height:34px;padding:4px 10px;">Áp điểm</button>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="crit-row ${conflict ? 'warn-conflict' : ''}">
+              <div class="crit-top">
+                <div class="crit-meta">
+                  <span class="code-tag">${c.code}${c.dl ? ' ⚑' : ''}</span>
+                  <strong style="font-size:13.5px;">${c.name}</strong>
+                  <span class="w-tag">${Math.round(c.w * 100)}%</span>
+                  <span style="font-size:11px;color:#94a3b8;">${c.vong}</span>
+                </div>
+                <div class="seg-group">
+                  ${sbtn(2, '2', 'a2')}
+                  ${sbtn(1, '1', 'a1')}
+                  ${sbtn(0, '0', 'a0')}
+                  ${c.code === 'B3.1' ? sbtn('N/A', 'N/A', 'ana') : ''}
+                  ${sbtn(null, 'CXM', 'acxm')}
+                </div>
+              </div>
+              <button data-toggle-rubric="${c.code}" class="rubric-toggle">${isOpen ? '▲ Ẩn mô tả mức điểm' : '▼ Xem mô tả mức điểm 2 / 1 / 0'}</button>
+              <div class="rubric-mini ${isOpen ? '' : 'collapsed'}">
+                <div class="rm-box rm-2"><strong>2đ:</strong> ${c.m2}</div>
+                <div class="rm-box rm-1"><strong>1đ:</strong> ${c.m1}</div>
+                <div class="rm-box rm-0"><strong>0đ:</strong> ${c.m0}</div>
+              </div>
+              ${helperHtml}
+              ${conflict ? `<div class="conflict-msg">⚠ Cảnh báo lệch số đo: ${esc(conflict)}</div>` : ''}
+              <input data-note-code="${c.code}" type="text" value="${esc(noteVal)}" placeholder="Ghi căn cứ, số đo, mã ảnh MB${siteIdx}-Hy..." class="inp" style="margin-top:8px;">
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Field Photos Capture (Camera on Mobile / File on Desktop) -->
+    <div class="card card-pad">
+      <div style="margin-bottom:10px;">
+        <h3 style="margin:0;font-size:14px;color:var(--navy);">C. Chụp / Đính kèm ảnh hiện trạng (MB${siteIdx}-H1…H6)</h3>
+        <p class="sub">Trên điện thoại bấm để chụp thẳng từ camera (tự nén nhẹ lưu offline); chạm ảnh để phóng to.</p>
+      </div>
+      <div class="photo-grid">
+        ${PHOTO_SLOTS.map(slot => {
+          const dataUrl = site.photos[slot.code];
+          const tag = `MB${siteIdx}-${slot.code}`;
+          return `
+            <div class="photo-slot">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;">
+                <strong style="color:var(--navy);">${tag}</strong>
+                ${dataUrl ? `<button data-del-photo="${slot.code}" style="background:none;border:none;color:var(--red);font-size:11px;font-weight:600;padding:0;">Xóa</button>` : ''}
+              </div>
+              ${dataUrl
+                ? `<img src="${dataUrl}" data-view-photo="${slot.code}" data-view-title="${tag} – ${esc(slot.name)}" class="photo-thumb" style="cursor:pointer;" alt="${tag}">`
+                : `<div class="photo-empty"><span>📷</span><span>${slot.name}</span></div>`}
+              <label class="btn btn-light" style="width:100%;min-height:34px;font-size:11px;padding:4px 6px;">
+                ${dataUrl ? 'Đổi ảnh' : 'Chụp / Chọn ảnh'}
+                <input data-upload-photo="${slot.code}" type="file" accept="image/*" capture="environment" class="hidden">
+              </label>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  // Bind listeners
+  wrap.querySelectorAll('[data-field]').forEach(el => {
+    el.addEventListener('change', () => {
+      const f = el.dataset.field;
+      site[f] = el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value;
+      if (f === 'tong_dt' && site.gia) site.gia.dt_san = site[f];
+      renderAll();
+    });
+  });
+  wrap.querySelectorAll('[data-ko]').forEach(el => {
+    el.addEventListener('change', () => {
+      const k = el.dataset.ko;
+      site.ko[k] = el.value;
+      if (k === 'pccc' && el.value === 'N/A' && site.ko.loi_vao === 'Đ') {
+        site.diem['B5.2'] = 2;
+        showToast('B5.2 tự động đặt 2 điểm (miễn PCCC)');
+      }
+      renderAll();
+    });
+  });
+  wrap.querySelectorAll('[data-score-code]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.dataset.scoreCode;
+      const raw = btn.dataset.scoreVal;
+      site.diem[code] = raw === 'null' ? null : (raw === 'N/A' ? 'N/A' : Number(raw));
+      renderAll();
+    });
+  });
+  wrap.querySelectorAll('[data-toggle-rubric]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.dataset.toggleRubric;
+      expandedRubrics[code] = !expandedRubrics[code];
+      renderSiteEditor();
+    });
+  });
+  wrap.querySelectorAll('[data-note-code]').forEach(inp => {
+    inp.addEventListener('change', () => {
+      if (!site.notes) site.notes = {};
+      site.notes[inp.dataset.noteCode] = inp.value;
+      saveState();
+    });
+  });
+  wrap.querySelectorAll('[data-h]').forEach(inp => {
+    inp.addEventListener('change', () => {
+      site.helpers[inp.dataset.h] = inp.value === '' ? '' : Math.max(0, Math.min(10, Number(inp.value)));
+      renderSiteEditor();
+      saveState();
+    });
+  });
+  wrap.querySelectorAll('[data-hchk]').forEach(chk => {
+    chk.addEventListener('change', () => {
+      site.helpers[chk.dataset.hchk] = chk.checked;
+      saveState();
+    });
+  });
+  const btnB12 = wrap.querySelector('[data-apply-b12]');
+  if (btnB12) {
+    btnB12.addEventListener('click', () => {
+      const l = numOrNull(site.helpers.b12_l), r = numOrNull(site.helpers.b12_r);
+      if (l === null || r === null) { showToast('Nhập đủ Trái và Phải (0–10)', 'err'); return; }
+      const sum = l + r;
+      const pt = sum >= 16 ? 2 : (sum >= 12 ? 1 : 0);
+      site.diem['B1.2'] = pt;
+      site.notes['B1.2'] = `Đếm 20 căn: Trái ${l}/10 + Phải ${r}/10 = ${sum}/20 (${Math.round(sum * 5)}%) → ${pt}đ`;
+      renderAll();
+      showToast(`Đã áp B1.2 = ${pt}đ (${sum}/20 căn)`);
+    });
+  }
+  const btnB53 = wrap.querySelector('[data-apply-b53]');
+  if (btnB53) {
+    btnB53.addEventListener('click', () => {
+      const { b53_ngap, b53_anninh, b53_xetien } = site.helpers;
+      const cnt = [b53_ngap, b53_anninh, b53_xetien].filter(Boolean).length;
+      const pt = cnt === 3 ? 2 : (cnt === 2 ? 1 : 0);
+      site.diem['B5.3'] = pt;
+      site.notes['B5.3'] = `Hỏi 2 hộ: ${b53_ngap ? 'không ngập' : 'có nguy cơ ngập'}, ${b53_anninh ? 'an ninh tốt' : 'lưu ý an ninh/kẹt xe'}, ${b53_xetien ? 'xe tiền ≤15 m' : 'khó dừng xe tiền'} → ${pt}đ`;
+      renderAll();
+      showToast(`Đã áp B5.3 = ${pt}đ`);
+    });
+  }
+  wrap.querySelectorAll('[data-upload-photo]').forEach(inp => {
+    inp.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 720, 0.62, dataUrl => {
+        site.photos[inp.dataset.uploadPhoto] = dataUrl;
+        renderSiteEditor();
+        saveState();
+        showToast(`Đã lưu ảnh MB${siteIdx}-${inp.dataset.uploadPhoto}`);
+      });
+    });
+  });
+  wrap.querySelectorAll('[data-del-photo]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      delete site.photos[btn.dataset.delPhoto];
+      renderSiteEditor();
+      saveState();
+    });
+  });
+  wrap.querySelectorAll('[data-view-photo]').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('img-modal-title').textContent = img.dataset.viewTitle;
+      document.getElementById('img-modal-src').src = img.src;
+      document.getElementById('img-modal').classList.remove('hidden');
+    });
+  });
+}
+
+function compressImage(file, maxW, quality, cb) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', quality));
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderGia(ordered) {
+  document.getElementById('gia-nguong').value = state.gia_nguong || 1000000000;
+  document.getElementById('gia-thuesuat').value = state.gia_thuesuat ?? 10;
+  const nguong = Number(state.gia_nguong) || 1000000000;
+  const thue = (Number(state.gia_thuesuat) || 10) / 100;
+
+  const rows = ordered.map(r => {
+    const s = r.site;
+    if (!s.gia) s.gia = { dt_san: s.tong_dt, tien_thue: '', gom_thue: false, chu_nha: 'Cá nhân', ghichu: '' };
+    const dt = numOrNull(s.gia.dt_san);
+    const tien = numOrNull(s.gia.tien_thue);
+    const dtNam = tien !== null ? tien * 12 : null;
+    const isCN = s.gia.chu_nha === 'Cá nhân';
+    const duoiNguong = isCN && dtNam !== null && dtNam <= nguong;
+    let chuaThue = null;
+    if (tien !== null) {
+      if (!s.gia.gom_thue) chuaThue = tien;
+      else if (duoiNguong) chuaThue = tien;
+      else chuaThue = tien / (1 + thue);
+    }
+    const donGia = (chuaThue !== null && dt && dt > 0) ? chuaThue / dt : null;
+    return { s, rank: r.rank, dtNam, isCN, duoiNguong, chuaThue, donGia };
+  });
+
+  // Desktop table
+  const tbody = document.getElementById('tbody-gia');
+  tbody.innerHTML = rows.map(row => {
+    const { s, rank, dtNam, isCN, duoiNguong, chuaThue, donGia } = row;
+    const taxBadge = !isCN ? '<span class="badge b-gray">Tổ chức</span>'
+      : (dtNam === null ? '—' : (duoiNguong ? '<span class="badge b-green">Dưới 1 tỷ</span>' : '<span class="badge b-amber">Vượt 1 tỷ</span>'));
+    return `
+      <tr>
+        <td style="font-weight:700;white-space:nowrap;">${rank === 1 ? '<span style="color:var(--green);">Đề xuất (ƯT1)</span>' : (rank ? `So sánh (ƯT${rank})` : 'Tham chiếu')}</td>
+        <td style="font-weight:600;color:var(--navy);">${esc(s.ten)}</td>
+        <td class="tr"><input data-gia="${s.id}" data-gf="dt_san" type="number" inputmode="numeric" value="${esc(s.gia.dt_san)}" class="inp" style="width:76px;text-align:right;padding:4px 6px;min-height:32px;"></td>
+        <td class="tr"><input data-gia="${s.id}" data-gf="tien_thue" type="number" inputmode="numeric" step="1000000" value="${esc(s.gia.tien_thue)}" class="inp" style="width:110px;text-align:right;padding:4px 6px;min-height:32px;"></td>
+        <td class="tc"><input data-gia="${s.id}" data-gf="gom_thue" type="checkbox" ${s.gia.gom_thue ? 'checked' : ''}></td>
+        <td class="tc">
+          <select data-gia="${s.id}" data-gf="chu_nha" class="inp" style="width:88px;padding:4px 6px;min-height:32px;">
+            <option ${s.gia.chu_nha === 'Cá nhân' ? 'selected' : ''}>Cá nhân</option>
+            <option ${s.gia.chu_nha === 'Tổ chức' ? 'selected' : ''}>Tổ chức</option>
+          </select>
+        </td>
+        <td class="tc">${taxBadge}</td>
+        <td class="tr">${chuaThue !== null ? fmtMoney(chuaThue) : '—'}</td>
+        <td class="tr" style="font-weight:800;color:var(--navy);">${donGia !== null ? fmtMoney(donGia) : '—'}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // Mobile cards for Price
+  const mgia = document.getElementById('mobile-gia');
+  mgia.innerHTML = rows.map(row => {
+    const { s, rank, dtNam, isCN, duoiNguong, donGia } = row;
+    const taxBadge = !isCN ? '<span class="badge b-gray">Tổ chức</span>'
+      : (dtNam === null ? '' : (duoiNguong ? '<span class="badge b-green">Dưới 1 tỷ/năm</span>' : '<span class="badge b-amber">Vượt 1 tỷ/năm</span>'));
+    return `
+      <div class="m-card">
+        <div class="m-card-top">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:${rank === 1 ? 'var(--green)' : 'var(--muted)'};">${rank === 1 ? 'ĐỀ XUẤT (ƯU TIÊN 1)' : (rank ? `SO SÁNH (ƯU TIÊN ${rank})` : 'THAM CHIẾU')}</div>
+            <div style="font-weight:700;color:var(--navy);font-size:14px;">${esc(s.ten)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:16px;font-weight:800;color:var(--navy);">${donGia !== null ? fmtMoney(donGia) : '—'}</div>
+            <div style="font-size:10px;color:var(--muted);">đ/m² chưa thuế</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div><label class="lbl">DT sàn (m²)</label><input data-gia="${s.id}" data-gf="dt_san" type="number" inputmode="numeric" value="${esc(s.gia.dt_san)}" class="inp"></div>
+          <div><label class="lbl">Giá thuê (đ/tháng)</label><input data-gia="${s.id}" data-gf="tien_thue" type="number" inputmode="numeric" step="1000000" value="${esc(s.gia.tien_thue)}" class="inp"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">
+          <label style="display:inline-flex;align-items:center;gap:5px;"><input data-gia="${s.id}" data-gf="gom_thue" type="checkbox" ${s.gia.gom_thue ? 'checked' : ''}> Đã gồm thuế</label>
+          <select data-gia="${s.id}" data-gf="chu_nha" class="inp" style="width:auto;min-height:34px;padding:4px 8px;">
+            <option ${s.gia.chu_nha === 'Cá nhân' ? 'selected' : ''}>Cá nhân</option>
+            <option ${s.gia.chu_nha === 'Tổ chức' ? 'selected' : ''}>Tổ chức</option>
+          </select>
+          ${taxBadge}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('[data-gia]').forEach(el => {
+    el.addEventListener('change', () => {
+      const s = state.sites.find(x => x.id === el.dataset.gia);
+      const f = el.dataset.gf;
+      if (el.type === 'checkbox') s.gia[f] = el.checked;
+      else if (el.type === 'number') s.gia[f] = el.value === '' ? '' : Number(el.value);
+      else s.gia[f] = el.value;
+      renderAll();
+    });
+  });
+
+  const prop = rows.find(r => r.rank === 1) || rows[0];
+  const comps = rows.filter(r => r !== prop && r.donGia !== null).map(r => r.donGia).sort((a, b) => a - b);
+  let med = null;
+  if (comps.length) {
+    const mid = Math.floor(comps.length / 2);
+    med = comps.length % 2 ? comps[mid] : (comps[mid - 1] + comps[mid]) / 2;
+  }
+  const diff = (prop && prop.donGia !== null && med) ? (prop.donGia - med) / med : null;
+  const evalTxt = diff === null ? 'Chưa đủ dữ liệu' : (diff < -0.03 ? 'Thấp hơn thị trường (>3%)' : (diff > 0.03 ? 'Cao hơn thị trường (>3%)' : 'Ngang thị trường (±3%)'));
+
+  document.getElementById('gia-summary').innerHTML = `
+    <div class="card card-pad" style="background:#f8fafc;">
+      <div class="kpi-lbl">Trung vị ${comps.length} mặt bằng so sánh</div>
+      <div style="font-size:18px;font-weight:800;color:var(--navy);margin-top:4px;">${med ? fmtMoney(med) + ' đ/m²' : '—'}</div>
+    </div>
+    <div class="card card-pad" style="background:#f8fafc;">
+      <div class="kpi-lbl">Đơn giá đề xuất (${prop ? esc(prop.s.ten) : '—'})</div>
+      <div style="font-size:18px;font-weight:800;color:var(--green);margin-top:4px;">${prop && prop.donGia ? fmtMoney(prop.donGia) + ' đ/m²' : '—'}</div>
+    </div>
+    <div class="card card-pad" style="background:#f8fafc;">
+      <div class="kpi-lbl">So với thị trường (biên ±3%)</div>
+      <div style="font-size:14px;font-weight:800;margin-top:6px;color:${diff !== null && diff < -0.03 ? 'var(--green)' : (diff !== null && diff > 0.03 ? 'var(--red)' : 'var(--amber)')};">${diff !== null ? `${(diff * 100).toFixed(1)}% · ` : ''}${evalTxt}</div>
+    </div>
+  `;
+}
+
+function renderRubric() {
+  document.getElementById('tbody-rubric').innerHTML = CRITERIA.map(c => `
+    <tr>
+      <td class="tc" style="font-weight:800;color:var(--navy);">${c.code}${c.dl ? ' ⚑' : ''}</td>
+      <td><strong>${c.name}</strong><div style="font-size:10px;color:#94a3b8;">${c.vong}</div></td>
+      <td class="tc" style="font-weight:700;">${Math.round(c.w * 100)}%</td>
+      <td style="color:#14532d;">${c.m2}</td>
+      <td style="color:#78350f;">${c.m1}</td>
+      <td style="color:#7f1d1d;">${c.m0}</td>
+    </tr>
+  `).join('');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['tonghop', 'chamdiem', 'gia', 'huongdan'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// Header dropdown & mobile config toggle
+const ioDropdown = document.getElementById('io-dropdown');
+document.getElementById('btn-io-menu').addEventListener('click', e => {
+  e.stopPropagation();
+  ioDropdown.classList.toggle('hidden');
+});
+document.addEventListener('click', () => ioDropdown.classList.add('hidden'));
+ioDropdown.addEventListener('click', e => e.stopPropagation());
+
+document.getElementById('btn-cfg-toggle').addEventListener('click', () => {
+  document.getElementById('cfg-strip').classList.toggle('open');
+});
+
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+document.getElementById('cfg-donvi').addEventListener('change', e => { state.don_vi = e.target.value; saveState(); });
+document.getElementById('cfg-loai').addEventListener('change', e => { state.loai = e.target.value; renderAll(); });
+document.getElementById('cfg-loi').addEventListener('change', e => { state.khu_vuc_loi = e.target.checked; renderAll(); });
+document.getElementById('cfg-cottkd').addEventListener('change', e => {
+  state.co_ttkd = e.target.checked;
+  if (!state.co_ttkd) {
+    state.sites.forEach(s => { s.diem['B3.1'] = 'N/A'; });
+    showToast('Đã tự động chuyển B3.1 = N/A');
+  } else {
+    state.sites.forEach(s => { if (s.diem['B3.1'] === 'N/A') s.diem['B3.1'] = null; });
+  }
+  renderAll();
+});
+document.getElementById('gia-nguong').addEventListener('change', e => { state.gia_nguong = Number(e.target.value) || 1000000000; renderAll(); });
+document.getElementById('gia-thuesuat').addEventListener('change', e => { state.gia_thuesuat = Number(e.target.value) || 10; renderAll(); });
+document.getElementById('btn-toggle-sort').addEventListener('click', () => { state.sortByRank = !state.sortByRank; renderAll(); });
+document.getElementById('chk-only-cxm').addEventListener('change', e => { onlyCxmFilter = e.target.checked; renderSiteEditor(); });
+document.getElementById('btn-print').addEventListener('click', () => { ioDropdown.classList.add('hidden'); switchTab('tonghop'); setTimeout(() => window.print(), 80); });
+
+document.getElementById('btn-copy-tbl').addEventListener('click', () => {
+  ioDropdown.classList.add('hidden');
+  const ordered = getOrderedResults(computeAllRanks());
+  const header = ['Ưu tiên', 'Mặt bằng', 'Địa chỉ', 'Số K', 'Số DC', 'Điểm liệt = 0', 'CXM (HS/Khác)', 'Điểm /100', 'Hạng & Kết luận'];
+  const lines = [header.join('\t')];
+  ordered.forEach(r => {
+    lines.push([r.rank ?? '—', r.site.ten, r.site.dia_chi || '', r.ev.countK, r.ev.countDC, r.ev.dl0.length, `${r.ev.cxmHS}/${r.ev.cxmKhac}`, fmtNum(r.ev.score), `${r.ev.hang} · ${r.ev.ketLuan}`].join('\t'));
+  });
+  const text = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Đã copy bảng tổng hợp')).catch(() => fallbackCopy(text));
+  } else { fallbackCopy(text); }
+});
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); ta.remove();
+  showToast('Đã copy bảng tổng hợp');
+}
+
+document.getElementById('btn-add-site').addEventListener('click', () => {
+  const idx = state.sites.length + 1;
+  const id = 'mb' + Date.now();
+  state.sites.push({
+    id, ten: `MB${idx} – Mặt bằng mới`, dia_chi: '', kieu: 'nha_pho',
+    ngang: '', tong_dt: '', sanh: '', long_duong: '', khoang_cach_km: '',
+    ko: { phap_ly: 'CXM', ket_cau: 'CXM', pccc: 'CXM', an_ninh: 'CXM', loi_vao: 'CXM', quay_dau: 'CXM' },
+    diem: { 'B5.1': null, 'B5.2': null, 'B4.1': null, 'B2.1': null, 'B4.2': null, 'B4.3': null, 'B1.1': null, 'B1.2': null, 'B3.1': state.co_ttkd ? null : 'N/A', 'B5.3': null },
+    helpers: { b12_l: '', b12_r: '', b53_ngap: false, b53_anninh: false, b53_xetien: false },
+    photos: {}, notes: {}, gia: { dt_san: '', tien_thue: '', gom_thue: false, chu_nha: 'Cá nhân', ghichu: '' }
+  });
+  selectedSiteId = id;
+  renderAll();
+  switchTab('chamdiem');
+  showToast('Đã thêm mặt bằng mới');
+});
+
+document.getElementById('btn-delete-site').addEventListener('click', () => {
+  if (state.sites.length <= 1) { showToast('Cần giữ ít nhất 1 mặt bằng', 'err'); return; }
+  const s = state.sites.find(x => x.id === selectedSiteId);
+  openConfirm('Xóa mặt bằng?', `Xóa "${s.ten}" khỏi bảng chấm điểm?`, () => {
+    state.sites = state.sites.filter(x => x.id !== selectedSiteId);
+    selectedSiteId = state.sites[0].id;
+    renderAll();
+    showToast('Đã xóa mặt bằng');
+  });
+});
+
+document.getElementById('btn-reset-hd').addEventListener('click', () => {
+  ioDropdown.classList.add('hidden');
+  openConfirm('Nạp mẫu Hải Dương?', 'Thay thế dữ liệu hiện tại bằng 4 mặt bằng PGD Ngô Quyền.', () => {
+    state = getHaiDuongSample();
+    selectedSiteId = state.sites[0].id;
+    renderAll();
+    showToast('Đã nạp mẫu 4 mặt bằng Hải Dương');
+  });
+});
+
+document.getElementById('btn-blank').addEventListener('click', () => {
+  ioDropdown.classList.add('hidden');
+  openConfirm('Tạo bảng trắng?', 'Xóa toàn bộ dữ liệu hiện tại để nhập hồ sơ mới từ đầu.', () => {
+    state = getBlankSample();
+    selectedSiteId = state.sites[0].id;
+    renderAll();
+    switchTab('chamdiem');
+    showToast('Đã tạo bảng trắng mới');
+  });
+});
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const isTouchMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (isTouchMobile && navigator.share && navigator.canShare) {
+    try {
+      const file = new File([blob], filename, { type: mime });
+      if (navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: filename }).catch(() => {});
+        return;
+      }
+    } catch (e) {}
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+document.getElementById('btn-export-csv').addEventListener('click', () => {
+  ioDropdown.classList.add('hidden');
+  const ordered = getOrderedResults(computeAllRanks());
+  const headers = ['Uu tien', 'Mat bang', 'Dia chi', ...CRITERIA.map(c => c.code), 'Diem /100', 'Hang', 'Ket luan', 'So K', 'So DC', 'Diem liet 0'];
+  const csvRows = [headers.join(',')];
+  ordered.forEach(r => {
+    csvRows.push([
+      r.rank ?? '', `"${String(r.site.ten).replace(/"/g, '""')}"`, `"${String(r.site.dia_chi || '').replace(/"/g, '""')}"`,
+      ...CRITERIA.map(c => r.site.diem[c.code] ?? 'CXM'),
+      r.ev.score, r.ev.hang, `"${r.ev.ketLuan}"`, r.ev.countK, r.ev.countDC, r.ev.dl0.length
+    ].join(','));
+  });
+  downloadBlob('\uFEFF' + csvRows.join('\n'), 'cham_diem_mat_bang_v6.csv', 'text/csv;charset=utf-8;');
+  showToast('Đã xuất CSV');
+});
+
+document.getElementById('btn-export-excel-json').addEventListener('click', () => {
+  ioDropdown.classList.add('hidden');
+  const ordered = getOrderedResults(computeAllRanks());
+  const prop = ordered[0]?.site;
+  const payload = {
+    output: 'Cham diem mat bang - v6.xlsx',
+    don_vi: state.don_vi || '', loai: state.loai || 'PGD',
+    ngay: new Date().toLocaleDateString('vi-VN'), nguoi_cham: '',
+    khu_vuc_loi: state.khu_vuc_loi ? 'Có' : 'Không',
+    co_ttkd_tren_dia_ban: state.co_ttkd ? 'Có' : 'Không',
+    mat_bang: state.sites.map(s => ({
+      ten: s.ten, dia_chi: s.dia_chi || '', kieu: s.kieu || 'nha_pho',
+      so_lieu: {
+        ngang: numOrNull(s.ngang), tong_dt: numOrNull(s.tong_dt), sanh: numOrNull(s.sanh),
+        long_duong: numOrNull(s.long_duong), khoang_cach_km: numOrNull(s.khoang_cach_km)
+      },
+      ko: s.ko, diem: s.diem, can_cu: s.notes || {}
+    })),
+    khao_sat_gia: {
+      nguong_thue: state.gia_nguong || 1000000000, thue_suat: (state.gia_thuesuat || 10) / 100,
+      mb: prop && prop.gia ? { ten: prop.ten, dia_chi: prop.dia_chi || '', dt_san: numOrNull(prop.gia.dt_san), gia: numOrNull(prop.gia.tien_thue), gom_thue: prop.gia.gom_thue ? 'Có' : 'Không', chu_nha: prop.gia.chu_nha } : {},
+      so_sanh: ordered.slice(1, 4).map(r => ({
+        ten: r.site.ten, dia_chi: r.site.dia_chi || '', dt_san: numOrNull(r.site.gia?.dt_san),
+        gia: numOrNull(r.site.gia?.tien_thue), gom_thue: r.site.gia?.gom_thue ? 'Có' : 'Không', chu_nha: r.site.gia?.chu_nha || 'Cá nhân'
+      }))
+    }
+  };
+  downloadBlob(JSON.stringify(payload, null, 2), 'input_tao_excel_cham_diem_v6.json', 'application/json');
+  showToast('Đã xuất JSON cho tao_excel_cham_diem.py');
+});
+
+document.getElementById('btn-export-json').addEventListener('click', () => {
+  ioDropdown.classList.add('hidden');
+  downloadBlob(JSON.stringify(state, null, 2), 'cham_diem_mat_bang_v6.json', 'application/json');
+  showToast('Đã lưu bản sao JSON');
+});
+
+document.getElementById('input-import-json').addEventListener('change', e => {
+  ioDropdown.classList.add('hidden');
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!Array.isArray(parsed.sites) || parsed.sites.length === 0) throw new Error('invalid');
+      state = parsed;
+      selectedSiteId = state.sites[0].id;
+      renderAll();
+      showToast('Đã nạp dữ liệu JSON');
+    } catch (err) {
+      showToast('File JSON không hợp lệ', 'err');
+    }
+  };
+  reader.readAsText(f);
+  e.target.value = '';
+});
+
+/* ===================== GỬI VỀ GOOGLE DRIVE ===================== */
+const IN_GAS = typeof google !== 'undefined' && !!(google.script && google.script.run);
+const DEV_KEY_MA = 'vb_gd0_ma_truy_cap';
+const DEV_KEY_NGUOI = 'vb_gd0_nguoi_ks';
+const DEV_KEY_URL = 'vb_gd0_server_url';
+// Link máy chủ mặc định cho bản GitHub Pages (nhân viên không phải nhập)
+const SERVER_URL_MAC_DINH = 'DAN_LINK_EXEC_VAO_DAY';
+let syncBusy = false;
+
+function devGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function devSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function getNguoiKS() { return state.nguoi_khao_sat || devGet(DEV_KEY_NGUOI); }
+function setNguoiKS(v) {
+  state.nguoi_khao_sat = String(v || '').trim();
+  if (state.nguoi_khao_sat) devSet(DEV_KEY_NGUOI, state.nguoi_khao_sat);
+  saveState();
+}
+document.getElementById('cfg-nguoiks').addEventListener('change', e => setNguoiKS(e.target.value));
+
+function ensureSurveyId() {
+  if (!state.survey_id) {
+    const d = new Date();
+    const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    const rnd = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '0');
+    state.survey_id = `KS-${ymd}-${rnd}`;
+    saveState();
+  }
+  return state.survey_id;
+}
+
+// Cùng công thức với tab Giá thuê (renderGia)
+function calcGia(s) {
+  const g = s.gia || {};
+  const nguong = Number(state.gia_nguong) || 1000000000;
+  const thue = (Number(state.gia_thuesuat) || 10) / 100;
+  const dt = numOrNull(g.dt_san);
+  const tien = numOrNull(g.tien_thue);
+  const dtNam = tien !== null ? tien * 12 : null;
+  const duoiNguong = g.chu_nha === 'Cá nhân' && dtNam !== null && dtNam <= nguong;
+  let chuaThue = null;
+  if (tien !== null) chuaThue = (!g.gom_thue || duoiNguong) ? tien : tien / (1 + thue);
+  const donGia = (chuaThue !== null && dt && dt > 0) ? chuaThue / dt : null;
+  return { chuaThue: chuaThue !== null ? Math.round(chuaThue) : null, donGia: donGia !== null ? Math.round(donGia) : null };
+}
+
+function buildSyncPayload() {
+  const ranked = computeAllRanks();
+  return {
+    ma_truy_cap: devGet(DEV_KEY_MA),
+    survey_id: ensureSurveyId(),
+    nguoi_khao_sat: getNguoiKS(),
+    app_version: 'GD0-v6-drive',
+    tieu_chi: CRITERIA.map(c => ({ code: c.code, name: c.name })),
+    anh_slots: PHOTO_SLOTS.map(p => ({ code: p.code, name: p.name })),
+    ket_qua: ranked.map(r => {
+      const gia = calcGia(r.site);
+      return {
+        id: r.site.id, diem: r.ev.score, hang: r.ev.hang, ket_luan: r.ev.ketLuan, xep_hang: r.rank,
+        so_k: r.ev.countK, so_dc: r.ev.countDC, diem_liet: r.ev.dl0, chua_cham: r.ev.cxmDiem,
+        gia_chua_thue: gia.chuaThue, don_gia: gia.donGia
+      };
+    }),
+    state
+  };
+}
+
+function fmtMB(bytes) { return (bytes / (1024 * 1024)).toFixed(2).replace('.', ',') + ' MB'; }
+
+function renderSyncInfo() {
+  const nPhoto = state.sites.reduce((a, s) => a + Object.keys(s.photos || {}).length, 0);
+  const size = new Blob([JSON.stringify(state)]).size;
+  const ls = state.last_sync;
+  let html = `<div><b>Đơn vị:</b> ${esc(state.don_vi || '—')}</div>` +
+    `<div><b>${state.sites.length}</b> mặt bằng · <b>${nPhoto}</b> ảnh · ${fmtMB(size)}</div>`;
+  html += ls
+    ? `<div>Đã gửi lần cuối: <b>${esc(ls.thoi_gian)}</b> · <a href="${esc(ls.link_thu_muc)}" target="_blank" rel="noopener">Mở thư mục</a> · <a href="${esc(ls.link_sheet)}" target="_blank" rel="noopener">Mở Sheet</a></div><div>Gửi lại sẽ <b>cập nhật</b> bộ này, không tạo dòng mới.</div>`
+    : `<div>Bộ này chưa gửi lần nào.</div>`;
+  document.getElementById('sync-info').innerHTML = html;
+}
+
+function openSync() {
+  ioDropdown.classList.add('hidden');
+  document.getElementById('sync-nguoiks').value = getNguoiKS();
+  document.getElementById('sync-ma').value = devGet(DEV_KEY_MA);
+  document.getElementById('sync-url').value = devGet(DEV_KEY_URL) || (SERVER_URL_MAC_DINH.startsWith('https://') ? SERVER_URL_MAC_DINH : '');
+  document.getElementById('sync-url-wrap').classList.toggle('hidden', IN_GAS);
+  setSyncMsg('', '');
+  renderSyncInfo();
+  document.getElementById('sync-modal').classList.remove('hidden');
+}
+function closeSync() { if (!syncBusy) document.getElementById('sync-modal').classList.add('hidden'); }
+function setSyncMsg(text, tone) {
+  const el = document.getElementById('sync-msg');
+  el.textContent = text;
+  el.className = 'sync-msg' + (tone ? ' ' + tone : '');
+}
+function friendlyErr(err) {
+  const m = String((err && err.message) || err || '');
+  if (!navigator.onLine || /NetworkError|Failed to fetch|HTTP 0|network|Load failed|timeout/i.test(m)) {
+    return 'Mất sóng / không kết nối được máy chủ. Dữ liệu vẫn lưu trên máy, khi có sóng hãy bấm Gửi lại.';
+  }
+  return m.replace(/^Error:\s*/, '') || 'Gửi không thành công, hãy thử lại.';
+}
+
+function sendToServer(body) {
+  if (IN_GAS) {
+    return new Promise((resolve, reject) => {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).nhanKhaoSat(body);
+    });
+  }
+  const url = devGet(DEV_KEY_URL) || SERVER_URL_MAC_DINH;
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) {
+    return Promise.reject(new Error('Chưa nhập đúng Link máy chủ (dạng https://script.google.com/macros/s/…/exec).'));
+  }
+  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, redirect: 'follow' })
+    .then(r => r.json())
+    .then(j => { if (!j || !j.ok) throw new Error((j && j.loi) || 'Máy chủ không phản hồi đúng.'); return j; });
+}
+
+function doSync() {
+  if (syncBusy) return;
+  const nguoi = document.getElementById('sync-nguoiks').value.trim();
+  const ma = document.getElementById('sync-ma').value.trim();
+  if (!nguoi) { setSyncMsg('Hãy nhập Người khảo sát.', 'err'); return; }
+  if (!ma) { setSyncMsg('Hãy nhập Mã truy cập.', 'err'); return; }
+  setNguoiKS(nguoi);
+  document.getElementById('cfg-nguoiks').value = nguoi;
+  devSet(DEV_KEY_MA, ma);
+  if (!IN_GAS) devSet(DEV_KEY_URL, document.getElementById('sync-url').value.trim());
+  if (!navigator.onLine) { setSyncMsg(friendlyErr('NetworkError'), 'err'); return; }
+
+  let body;
+  try { body = JSON.stringify(buildSyncPayload()); } catch (e) { setSyncMsg('Không đóng gói được dữ liệu: ' + e.message, 'err'); return; }
+  syncBusy = true;
+  const btn = document.getElementById('sync-send');
+  btn.disabled = true; btn.textContent = 'Đang gửi…';
+  setSyncMsg(`Đang gửi ${fmtMB(body.length)}… có ảnh nên có thể mất 1–2 phút, đừng đóng app.`, '');
+
+  sendToServer(body).then(res => {
+    if (!res || !res.ok) throw new Error((res && res.loi) || 'Máy chủ không phản hồi đúng.');
+    state.last_sync = { thoi_gian: res.thoi_gian, link_thu_muc: res.link_thu_muc, link_sheet: res.link_sheet, thu_muc: res.thu_muc };
+    saveState();
+    const st = document.getElementById('save-status');
+    if (st) st.textContent = `Đã gửi Drive ${res.thoi_gian}`;
+    renderSyncInfo();
+    setSyncMsg(`✓ Đã gửi ${res.so_mb} mặt bằng vào "${res.thu_muc}" (ảnh mới ${res.anh_moi}, giữ nguyên ${res.anh_giu}).`, 'ok');
+    showToast('Đã gửi về Drive');
+  }).catch(err => {
+    setSyncMsg(friendlyErr(err), 'err');
+    showToast('Chưa gửi được — dữ liệu vẫn trên máy', 'err');
+  }).finally(() => {
+    syncBusy = false;
+    btn.disabled = false; btn.textContent = '☁ Gửi lại';
+  });
+}
+
+document.getElementById('btn-sync').addEventListener('click', openSync);
+document.getElementById('btn-sync-menu').addEventListener('click', openSync);
+document.getElementById('sync-cancel').addEventListener('click', closeSync);
+document.getElementById('sync-send').addEventListener('click', doSync);
+document.getElementById('sync-modal').addEventListener('click', e => { if (e.target.id === 'sync-modal') closeSync(); });
+if (IN_GAS) { const st0 = document.getElementById('save-status'); if (st0) st0.textContent = 'Tự động lưu trên máy · Gửi Drive khi có sóng'; }
+
+renderAll();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

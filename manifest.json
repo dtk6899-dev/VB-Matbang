@@ -1,0 +1,9 @@
+{
+  "name": "Chấm điểm mặt bằng – Vietbank",
+  "short_name": "VB Mặt Bằng",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0054A6",
+  "icons": [{ "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }]
+}
